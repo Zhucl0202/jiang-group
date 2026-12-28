@@ -8,7 +8,7 @@
 <meta name="description" content="江汉大学蒋加兴课题组，研究共轭多孔聚合物的分子设计、光催化制氢与过氧化氢、有机电极储能。Jia-Xing Jiang Research Group, Jianghan University.">
 <title data-en="Group Members | Jiang Research Group · Jianghan University">课题组成员 | 蒋加兴课题组 · 江汉大学</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
 </head>
@@ -53,7 +53,7 @@
 </article>
 <article class="mentor">
 <div class="portrait monogram" aria-hidden="true" data-en="XH">胡</div>
-<div class="identity"><h3 data-en="Xunliang Hu">胡勋亮</h3></div>
+<div class="identity"><h3 data-en="Xunliang Hu">胡勋亮</h3><span data-en="Associate Professor · Master’s Supervisor">副教授 · 硕士生导师</span></div>
 <div class="bio">
 <p data-en="Xunliang Hu studies porous organic frameworks. His work on NG-HOF uses direct imaging to show where iodine molecules adsorb within the channels of a hydrogen-bonded organic framework.">研究方向为多孔有机框架。胡勋亮老师以氢键有机框架 NG-HOF 为研究对象，通过直接成像观察碘分子在孔道内的吸附位置。</p>
 <div class="links">
@@ -79,12 +79,66 @@
 </section>
 <section aria-labelledby="students">
 <h2 id="students" data-en="Students">学生成员</h2>
-<!-- 每位学生添加一个 li，含 img.portrait、h3 姓名、p 年级与培养层次。添加后自动隐藏待更新提示。 -->
-<ul class="student-grid"></ul>
-<div class="student-notice">
-<p data-en="Student profiles will be added here.">学生名单与照片待更新</p>
-<a class="jump" href="join.html" data-en="Graduate admissions">研究生招生信息</a>
+<div class="student-filters" role="group" aria-labelledby="students" hidden>
+<button type="button" aria-pressed="true" data-show="all" data-en="All">全部</button>
+<button type="button" aria-pressed="false" data-show="phd" data-en="PhD">博士</button>
+<button type="button" aria-pressed="false" data-show="masters" data-en="Academic master’s">学术型硕士</button>
 </div>
+<ul class="student-grid">
+<li data-degree="phd">
+<img class="portrait" src="assets/students/dechang-tang.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Dechang Tang">汤德昌</h3>
+<p data-en="PhD student">博士研究生</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/siteng-zhu.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Siteng Zhu">朱思腾</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/ziming-tu.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Ziming Tu">涂子名</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/can-liu.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Can Liu">刘灿</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/mingchao-zhu.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Mingchao Zhu">朱明超</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/chenlin-zhu.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Chenlin Zhu">朱陈林</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/zikang-deng.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Zikang Deng">邓子康</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/xuelu-he.png" width="40" height="40" alt="" loading="lazy">
+<h3 data-en="Xuelu He">何雪璐</h3>
+<p data-en="Academic master’s student">学术型硕士</p>
+</li>
+</ul>
+<script>
+{
+  const filters=document.querySelector('.student-filters');
+  const entries=document.querySelectorAll('.student-grid li');
+  filters.hidden=false;
+  for(const button of filters.children){
+    button.onclick=()=>{
+      for(const item of filters.children)item.setAttribute('aria-pressed',String(item===button));
+      for(const entry of entries)entry.hidden=button.dataset.show!=='all'&&entry.dataset.degree!==button.dataset.show;
+    };
+  }
+}
+</script>
 </section>
 </div>
 </main>
