@@ -254,6 +254,109 @@ figure.wide #mol{height:calc(100dvh - 215px)}
 .inspect:hover{color:white}
 @media(max-height:520px) and (orientation:landscape){figure.wide #mol{height:90dvh}figure.wide #context{display:none}}
 @media(max-width:440px){.wide #context{font-size:13px}#research .card-actions button{font-size:14px}}
+
+/* Scroll chapters use native scrolling and a short sticky stage. */
+:root{--bar:74px}
+html{scroll-padding-top:var(--bar)}
+figure:not(.wide){display:none}
+#home,#nghof{padding:0;overflow:visible;background:#041329;isolation:auto}
+.chapter{--travel:90svh;padding-bottom:0!important}
+.chapter:after,.chapter:before{display:none}
+.chapter .pinned{position:sticky;top:var(--bar);isolation:isolate;overflow:hidden}
+.chapter{height:calc(var(--panel,720px) + var(--travel))}
+#home .pinned{background:radial-gradient(ellipse 50% 79% at 75% 42%,#1049729c,transparent 86%),linear-gradient(120deg,#041127,#072348 75%,#071635)}
+#home .pinned:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 72%,#041329);pointer-events:none}
+.hero,.insight{min-height:calc(100svh - var(--bar));display:grid;align-items:center;grid-template-columns:43% 57%;padding-block:34px 46px}
+.hero .copy,.poly-view{grid-row:1}
+.hero .copy{grid-column:1;opacity:var(--cover,1);transform:translateY(var(--dy,0px))}
+.hero .second{opacity:var(--next,0);transform:translateY(var(--in,12px))}
+.copy.second h2,.focus-text h2{font-size:clamp(30px,3.1vw,52px);letter-spacing:.01em;line-height:1.25;margin:20px 0}
+.copy.second p{margin:0 0 22px}
+.key{display:flex;gap:15px;flex-wrap:wrap;font-size:14px}
+.key span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:50%;background:var(--color);box-shadow:0 0 10px var(--color);margin-right:8px}
+.key span:first-child{--color:#69b3ff}.key span:nth-child(2){--color:#4be6a1}.key span:last-child{--color:#ff7775}
+.disclaimer{font-size:13px;color:#a7bdd6;margin-top:18px;max-width:32em}
+.poly-view{grid-column:2;min-width:0;position:relative}
+#net,#hof{width:110%;margin-left:-5%;height:clamp(380px,61svh,690px);touch-action:pan-y;mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+#net{cursor:grab}
+#net:active{cursor:grabbing}
+#hof{cursor:default;pointer-events:none}
+.net-switch,.phases,.cue{display:flex;align-items:center;justify-content:center;gap:8px}
+.net-switch{margin:9px 0 15px;flex-wrap:wrap}
+.net-switch button,.phases button{background:#061b35c9;border:1px solid #8ab8da57;border-radius:6px;font-size:14px;padding:7px 15px;color:#e4f2ff}
+.net-switch button:hover,.phases button:hover{color:white;border-color:#96bce0}
+.net-switch [aria-pressed=true],.phases [aria-pressed=true]{color:#87ffeb;background:#0d474f;border-color:#3ccbbb}
+.cue{color:#a9c5db;font-size:13px;gap:14px;line-height:1.6}
+.cue button{color:#80eadf;border-left:1px solid #7597b0;padding-left:13px}
+.cue:before{content:"";border-right:1.5px solid #70ffe1;border-bottom:1.5px solid #70ffe1;width:8px;height:8px;transform:rotate(45deg);animation:down 1.7s ease-in-out infinite}
+@keyframes down{50%{transform:translateY(4px) rotate(45deg);opacity:.4}}
+.track{position:absolute;bottom:18px;width:min(86%,1250px);left:50%;transform:translateX(-50%);height:2px;background:#91c7f322}
+.track i{display:block;background:linear-gradient(90deg,#447cff,#62f9df);box-shadow:0 0 12px #4cfceb80;height:2px;transform-origin:left;transform:scaleX(var(--pct,0))}
+#nghof{--travel:110svh;border-top:1px solid #163051;color:#e9f6ff}
+#nghof .pinned{background:radial-gradient(ellipse at 72% 40%,#23356e,transparent 55%),#061630}
+#nghof .insight{min-height:calc(100svh - var(--bar));grid-template-columns:43% 57%}
+.focus-text{position:relative;z-index:1}
+.journal{font:italic clamp(18px,1.7vw,25px) var(--serif);color:#88eddc}
+.journal span{font:15px "Segoe UI",sans-serif;color:#c6d0ee;margin-left:8px}
+.focus-text p{max-width:28em;line-height:1.9;color:#c4d6e9}
+.phases{justify-content:flex-start;margin:26px 0 14px}
+#step-note{min-height:6.4em;color:#dceeff;font-size:15px}
+.focus-text .out{color:#80efdb}
+#research{padding-top:60px}
+.group{display:block}
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:26px 0 54px}
+.staff article{border-top:2px solid #247d85;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start}
+.staff article h3{margin:0 0 6px}
+.staff .jump,.staff .out{margin-top:auto}
+#news{scroll-margin-top:22px}
+.news a{align-items:center}
+dialog{background:#f8fcff;color:var(--ink);padding:0;border:0;border-radius:10px;width:min(96vw,1080px);max-height:93dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#010b20e6}
+dialog .line{padding:10px 18px;position:sticky;top:0;background:white;border-bottom:1px solid #d8e4e8}
+dialog button{font-size:26px;min-width:36px}
+dialog a{font-size:14px;color:var(--a)}
+dialog img{width:100%;display:block;height:auto}body:has(dialog[open]){overflow:hidden}
+@media(min-width:851px) and (max-height:720px){
+#net,#hof{height:clamp(290px,55svh,410px)}
+.hero,.insight{padding-block:16px 35px}
+}
+@media(max-width:850px){
+:root{--bar:64px}
+.hero,#nghof .insight{display:grid;grid-template-columns:100%;grid-auto-rows:auto;align-content:center;gap:12px;padding:25px 0 41px}
+#home .pinned{background:radial-gradient(ellipse at 50% 65%,#093761,transparent 54%),#05172f}
+.poly-view{grid-column:1;grid-row:2}
+.hero .copy{align-self:center}
+.copy.second h2,.focus-text h2{font-size:clamp(26px,6vw,36px);margin:12px 0}
+.copy.second p{margin:0 0 12px}
+.key{font-size:13px;gap:12px}.disclaimer{font-size:12px;margin-top:9px}
+#net,#hof{height:clamp(240px,min(42svh,82vw),450px);margin-inline:auto;width:100%}
+.net-switch,.phases{gap:6px;margin:8px 0 10px}
+.net-switch button,.phases button{font-size:13px;padding:6px 9px}
+.cue{font-size:12px}.track{bottom:12px}
+.focus-text p,#step-note{font-size:14px;line-height:1.65}
+#step-note{min-height:5.15em}
+#nghof .phases{margin-top:14px}
+#hof{height:clamp(215px,min(38svh,75vw),390px)}
+.staff{grid-template-columns:1fr;gap:28px}.staff article{padding-top:14px}
+.staff article h3{font-size:21px}.staff article p{font-size:15px;margin:8px 0}
+#research{padding-top:38px}
+}
+@media(max-width:380px){.net-switch button,.phases button{font-size:12px;padding-inline:6px}.net-switch{gap:4px}.key{gap:7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cue:before{animation:none}.chapter{--travel:0px!important}.chapter .pinned{position:relative;top:0}.track{display:none}}
+
+.ref5{display:inline-block;margin-top:12px;color:#85eadf;font-size:14px}
+.ref5:hover{color:white;text-decoration:underline}
+#route .line{display:flex;flex-wrap:nowrap}
+#route h3{font-size:17px}
+#route .credit{padding:12px 18px;color:var(--text);background:var(--mist);font-size:14px}
+#route .credit a{display:inline-block}
+@media(max-width:420px){#route .line{gap:6px}#route h3{font-size:15px}.copy.second h2{margin:9px 0}.ref5{margin-top:8px}}
+@media(min-width:851px) and (max-width:1040px){.top{width:96%}.top .logo{font-size:21px}.top nav{gap:12px}.top nav a{font-size:13px}}
+
+.nc-bar{display:flex;gap:24px;align-items:baseline}.nc-bar button,#copyOK{color:#b4eae6;font-size:14px}.nc-bar button:hover{color:white;text-decoration:underline}
+#copyOK{position:absolute}
+#fallbackTitle{font-size:13px;user-select:all}
+@media(prefers-reduced-motion:reduce){.hero .second{display:none}.track,.cue:before{display:none}}
 </style>
 </head>
 <body>
@@ -261,8 +364,9 @@ figure.wide #mol{height:calc(100dvh - 215px)}
 <a class="logo" href="#home"><svg viewBox="0 0 48 42" aria-hidden="true" fill="none" stroke="#097d79" stroke-width="3.1"><path d="m24 21-6-11H7L1.8 21 8 32h10Zm0 0 6-11h10l6 11-6 11H30Z"/><path stroke="#10304b" d="M13 3 35 39M13 39 35 3"/></svg>Jiang Group</a>
 <nav id="nav">
 <a href="#home" class="current" data-en="Home">首页</a>
+<a href="#nghof">NG-HOF</a>
 <a href="#research" data-en="Research">研究方向</a>
-<a href="#group" data-en="Professor">导师介绍</a>
+<a href="#group" data-en="Faculty">团队教师</a>
 <a href="#news" data-en="News">学术动态</a>
 <a href="#publications" data-en="Publications">论文成果</a>
 <a href="#join" data-en="Join us">加入我们</a>
@@ -273,19 +377,137 @@ figure.wide #mol{height:calc(100dvh - 215px)}
 </div>
 </div><div id="progress"></div></header>
 <main>
-<section id="home">
+<section id="home" class="chapter"><div class="pinned">
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="hero wrap">
 <div class="copy">
 <div class="school" data-en="Jianghan University · Wuhan, China">江汉大学 · 光电材料与技术学院</div>
 <h1 data-en="Jiang Research Group">蒋加兴课题组</h1>
 <div data-en="蒋加兴课题组">Jiang Research Group</div>
-<p data-en="We design conjugated porous polymers to produce hydrogen and hydrogen peroxide with light and to store energy in rechargeable batteries.">我们研究共轭多孔聚合物，探索如何利用光能制取氢气和过氧化氢，以及如何用有机电极储存能量。</p>
-<div class="actions">
-<a class="cta" href="#research"><span data-en="Explore research">探索研究方向</span><span aria-hidden="true">↓</span></a>
-<a class="alt" href="#publications" data-en="Publications">查看论文</a>
+<p data-en="We design porous organic materials for photocatalysis, energy storage and the study of molecules confined in nanoscale pores.">我们从分子结构出发，设计多孔有机材料，研究光催化、能量存储与纳米孔道中的分子吸附。</p>
+<div class="actions"><a class="cta" href="#research"><span data-en="Explore research">探索研究方向</span><span aria-hidden="true">↓</span></a><a class="alt" href="#nghof" data-en="NG-HOF study">NG-HOF 研究</a></div>
+</div>
+<div class="copy second" inert>
+<div class="school" data-en="Conjugated porous polymers">共轭多孔聚合物</div>
+<h2 data-en="From a single pore to a network">从一个孔到一张网</h2>
+<p id="chem-note"></p>
+<div class="key"><span data-en="Donor">给体 D</span><span data-en="π spacer">π 桥</span><span data-en="Acceptor">受体 A</span></div>
+<div class="disclaimer" data-en="Connectivity diagram only. Pore size and geometry are illustrative.">连接关系示意，孔径与空间构型不按实测比例绘制。</div>
+<a class="ref5" href="https://doi.org/10.1021/acscatal.2c04993" target="_blank" rel="noopener">Han et al. · <i>ACS Catalysis</i> 2023 · Scheme 1 ↗</a>
+</div>
+<div class="poly-view">
+<canvas id="net" tabindex="0" aria-label="共轭聚合物网络示意 / Illustrative polymer network"></canvas>
+<div class="net-switch">
+<button id="dc" aria-pressed="true">Dc-TP-BTDO</button><button id="py" aria-pressed="false">Py-TP-BTDO</button>
+<button id="viewRoute" data-en="Synthesis ↗">合成路线 ↗</button>
+</div>
+<div class="cue"><span data-en="Drag to turn · Scroll to extend">拖动旋转 · 下滑展开网络</span><button id="still" data-en="Pause">暂停</button></div>
+</div>
+<div class="track" aria-hidden="true"><i></i></div>
+</div></div></section>
+<section id="nghof" class="chapter">
+<div class="pinned"><div class="wrap insight">
+<div class="focus-text">
+<div class="journal">Nature Communications <span>2026</span></div>
+<h2 data-en="Inside the pores of NG-HOF">走进 NG-HOF 的孔道</h2>
+<p data-en="Xunliang Hu and colleagues used low-dose scanning transmission electron microscopy to see where iodine molecules adsorb in a hydrogen-bonded organic framework.">胡勋亮等利用低剂量扫描透射电子显微镜，观察碘分子在类纳米石墨烯氢键有机框架中的吸附位置。</p>
+<div class="phases" aria-label="NG-HOF">
+<button data-phase="0" data-en="Layer">氢键成网</button>
+<button data-phase="1" data-en="Stacking">层间堆叠</button>
+<button data-phase="2" data-en="Iodine uptake">吸附碘分子</button>
+</div>
+<p id="step-note"></p>
+<div class="nc-bar"><a class="out" href="https://www.nature.com/articles/s41467-026-81315-9" target="_blank" rel="noopener" data-en="Read the paper">阅读原文</a><button id="copyTitle" data-en="Copy paper title">复制论文题名</button></div><span id="copyOK" role="status"></span><p id="fallbackTitle" hidden></p>
+</div>
+<div class="hof-view">
+<canvas id="hof" role="img" aria-label="NG-HOF 层间堆叠与碘吸附示意 / NG-HOF stacking and iodine uptake"></canvas>
+<div class="cue"><span data-en="Schematic · Scroll or select a stage">结构示意 · 下滑或点选阶段</span></div>
+</div>
+</div><div class="track" aria-hidden="true"><i></i></div></div>
+</section>
+<section id="research"><div class="wrap"><div class="line">
+<h2><span data-en="Research">研究方向</span><small>Research</small></h2><button id="motion"></button></div>
+<div class="grid">
+<article>
+<canvas class="scene" aria-hidden="true"></canvas>
+<h3 data-en="Hydrogen evolution">光催化制氢</h3>
+<p data-en="We tune the electronic structures of donor and acceptor units to understand how charge separation affects hydrogen evolution under visible light.">调节聚合物中给体与受体的电子结构，研究光生电荷的分离和迁移怎样影响可见光下的产氢活性。</p>
+<div class="card-actions"><button class="jump" data-topic="h" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="1" data-en="View 3D model">三嗪模型</button></div>
+</article>
+<article>
+<canvas class="scene" aria-hidden="true"></canvas>
+<h3 data-en="Hydrogen peroxide photosynthesis">光催化制过氧化氢</h3>
+<p data-en="We compare three-dimensional spirobifluorene polymers and covalent organic frameworks to study oxygen reduction and water oxidation under light.">从螺二芴的空间构型到共价有机框架的连接方式，探索分子结构如何调控氧还原与水氧化反应。</p>
+<div class="card-actions"><button class="jump" data-topic="p" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="0" data-en="View 3D model">螺二芴模型</button></div>
+</article>
+<article>
+<canvas class="scene" aria-hidden="true"></canvas>
+<h3 data-en="Organic electrodes">有机电极与储能</h3>
+<p data-en="We design redox-active polymer cathodes and investigate how they store anions and cations in aluminium and zinc batteries.">设计含有多个氧化还原活性位点的聚合物正极，研究铝电池和锌电池中阴、阳离子的存储过程。</p>
+<div class="card-actions"><button class="jump" data-topic="b" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="2" data-en="View 3D model">吩噻嗪模型</button></div>
+</article>
+</div>
+<p style="font-size:13px;color:#93abc2;margin-top:16px" data-en="Conceptual illustrations. Small-molecule coordinates from PubChem.">动画仅作原理示意。三嗪、螺二芴和吩噻嗪的小分子坐标来自 PubChem。</p></div></section>
+<section id="group" class="tint">
+<div class="wrap group">
+<div class="profile">
+<h2><span data-en="Faculty">团队教师</span><small>Faculty</small></h2>
+<div class="staff">
+<article>
+<h3 data-en="Jia-Xing Jiang">蒋加兴</h3><div class="title" data-en="Professor · PhD supervisor">教授 · 博士生导师</div>
+<p data-en="Conjugated porous polymers for photocatalysis and electrochemical energy storage.">共轭多孔聚合物的设计、合成及其在光催化和电化学储能中的应用。</p>
+<a class="out" href="https://hhxy.jhun.edu.cn/80/2c/c7772a229420/page.htm" data-en="University profile">学院个人主页</a>
+</article>
+<article>
+<h3 data-en="Xunliang Hu">胡勋亮</h3><div class="title" data-en="Porous organic frameworks">多孔有机框架</div>
+<p data-en="Selected work on hydrogen-bonded organic frameworks and imaging iodine adsorption in their channels.">代表性工作涉及氢键有机框架的构筑，以及孔道内碘分子吸附过程的直接成像。</p>
+<button class="jump faculty-papers" data-who="Xunliang Hu" data-en="Selected papers">相关论文</button>
+</article>
+<article>
+<h3 data-en="Wenyan Ma">马雯燕</h3><div class="title" data-en="Conjugated polymers">共轭聚合物</div>
+<p data-en="Selected work on conjugated polymer cathodes in aluminium and zinc batteries and on polymer photocatalysts.">代表性工作涉及铝电池和锌电池的共轭聚合物正极，以及聚合物光催化材料。</p>
+<button class="jump faculty-papers" data-who="Wenyan Ma" data-en="Selected papers">相关论文</button>
+</article>
 </div>
 </div>
+<div id="news">
+<h2><span data-en="News">学术动态</span><small>News</small></h2>
+<div class="news">
+<a href="#nghof"><time>2026-12-23</time><span data-en="Nature Communications · Imaging iodine adsorption in the channels of NG-HOF">胡勋亮等在 Nature Communications 报道 NG-HOF 孔道内碘分子的吸附成像</span></a>
+<a href="https://international.jhun.edu.cn/97/32/c2332a235314/pagem.htm"><time>2026-11-17</time><span data-en="Prof. Jiang presents the school’s research to visitors from the Institute of Materials Science of Barcelona">巴塞罗那材料研究所来访，蒋加兴教授介绍学院科研平台及研究成果</span></a>
+<a href="https://news.jhun.edu.cn/7a/59/c8086a227929/page.htm"><time>2026-04-30</time><span data-en="Prof. Jiang speaks at the 2026 symposium on functional organic molecules at Jianghan University">蒋加兴教授在江汉大学功能有机分子创制与应用研讨会上作报告</span></a>
+<a href="https://news.jhun.edu.cn/56/2a/c8086a218666/page.htm"><time>2025-09-16</time><span data-en="Jianghan University highlights the group’s work on polymer photocatalysts and energy storage">江汉大学报道课题组在有机多孔聚合物光催化与储能领域的系列成果</span></a>
+<a href="https://news.jhun.edu.cn/53/5d/c8086a217949/page.htm"><time>2025-09-04</time><span data-en="Prof. Jiang co-chairs the fifth international symposium on porous organic polymers">蒋加兴教授担任第五届国际多孔有机聚合物学术研讨会共同主席</span></a>
+</div></div></div>
+</section>
+<section id="publications" class="wrap">
+<div class="line"><h2><span data-en="Selected publications">论文选读</span><small>Selected publications</small></h2>
+<span id="count" role="status"></span></div>
+<div class="filters">
+<input type="search" id="query" placeholder="搜索论文题目、作者、期刊或 DOI" aria-label="搜索论文 / Search publications">
+<select id="year" aria-label="卷期年份 / Issue year"><option value="" data-en="All years">全部年份</option></select>
+<select id="topic" aria-label="研究方向 / Topic"><option value="" data-en="All topics">全部方向</option><option value="h" data-en="Hydrogen">光催化制氢</option><option value="p" data-en="Hydrogen peroxide">过氧化氢</option><option value="b" data-en="Energy storage">有机储能</option><option value="f" data-en="Porous frameworks">多孔框架</option></select>
+<button id="clear" data-en="Clear">重置</button>
+</div>
+<div id="papers"></div>
+<p id="empty" hidden data-en="No matches. Try a different keyword or clear the filters.">没有匹配的论文，请更换关键词或重置筛选条件。</p>
+<button id="more"></button>
+</section>
+<section class="tint" id="join">
+<div class="contact wrap">
+<div>
+<h2><span data-en="Join us">加入我们</span><small>Join us</small></h2>
+<p data-en="Interested in porous polymers, photocatalysis or organic electrodes? Visit Jianghan University’s graduate admissions pages for current programmes, eligibility and deadlines.">如果你对多孔聚合物、光催化或有机电极感兴趣，可以从上面的论文了解课题组。招生专业、报考条件和时间以江汉大学研究生院当年公告为准。</p>
+<a class="out" href="https://gs.jhun.edu.cn/1956/main.psp" data-en="Graduate admissions">研究生招生信息</a>
+</div>
+<div>
+<h3 data-en="Research enquiries">学术交流与联系</h3>
+<a class="mail" href="mailto:jiaxing@jhun.edu.cn">jiaxing@jhun.edu.cn</a>
+<p data-en="School of Optoelectronic Materials &amp; Technology, Jianghan University, Wuhan 430056, China">湖北省武汉市经济技术开发区 · 江汉大学光电材料与技术学院，430056</p>
+</div>
+</div></section>
+</main>
+<footer><div class="line wrap"><span data-en="Jiang Research Group · Unofficial preview">蒋加兴课题组 · 非官方预览版</span><div class="flex"><a href="https://www.jhun.edu.cn/" data-en="Jianghan University">江汉大学</a><a href="https://hhxy.jhun.edu.cn/" data-en="School">学院官网</a><a href="#home" data-en="Top ↑">回到顶部 ↑</a></div></div></footer>
 <figure tabindex="-1" aria-label="三维分子 / 3D molecules">
 <div class="stage">
 <svg class="dial" viewBox="-250 -250 500 500" fill="none" aria-hidden="true">
@@ -315,80 +537,11 @@ figure.wide #mol{height:calc(100dvh - 215px)}
 </div>
 <div id="context" aria-live="polite"></div></figcaption>
 </figure>
-</div>
-</section>
-<section id="research"><div class="wrap"><div class="line">
-<h2><span data-en="Research">研究方向</span><small>Research</small></h2><button id="motion"></button></div>
-<div class="grid">
-<article>
-<canvas class="scene" aria-hidden="true"></canvas>
-<h3 data-en="Hydrogen evolution">光催化制氢</h3>
-<p data-en="We tune the electronic structures of donor and acceptor units to understand how charge separation affects hydrogen evolution under visible light.">调节聚合物中给体与受体的电子结构，研究光生电荷的分离和迁移怎样影响可见光下的产氢活性。</p>
-<div class="card-actions"><button class="jump" data-topic="h" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="1" data-en="View 3D model">三嗪模型</button></div>
-</article>
-<article>
-<canvas class="scene" aria-hidden="true"></canvas>
-<h3 data-en="Hydrogen peroxide photosynthesis">光催化制过氧化氢</h3>
-<p data-en="We compare three-dimensional spirobifluorene polymers and covalent organic frameworks to study oxygen reduction and water oxidation under light.">从螺二芴的空间构型到共价有机框架的连接方式，探索分子结构如何调控氧还原与水氧化反应。</p>
-<div class="card-actions"><button class="jump" data-topic="p" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="0" data-en="View 3D model">螺二芴模型</button></div>
-</article>
-<article>
-<canvas class="scene" aria-hidden="true"></canvas>
-<h3 data-en="Organic electrodes">有机电极与储能</h3>
-<p data-en="We design redox-active polymer cathodes and investigate how they store anions and cations in aluminium and zinc batteries.">设计含有多个氧化还原活性位点的聚合物正极，研究铝电池和锌电池中阴、阳离子的存储过程。</p>
-<div class="card-actions"><button class="jump" data-topic="b" data-en="Related papers">相关论文</button><button class="inspect" data-inspect="2" data-en="View 3D model">吩噻嗪模型</button></div>
-</article>
-</div>
-<p style="font-size:13px;color:#93abc2;margin-top:16px" data-en="Conceptual illustrations only. Molecular coordinates from PubChem.">动画仅作原理示意，分子模型坐标来自 PubChem。</p></div></section>
-<section id="group" class="tint">
-<div class="wrap group">
-<div class="profile">
-<h2><span data-en="Group leader">导师介绍</span><small>Group leader</small></h2>
-<h3 data-en="Prof. Jia-Xing Jiang">蒋加兴 教授</h3>
-<div class="title" data-en="School of Optoelectronic Materials &amp; Technology">江汉大学光电材料与技术学院 · 博士生导师</div>
-<p data-en="Prof. Jiang studies how the structure of conjugated porous polymers governs the transport of charges and ions, with applications in photocatalysis and energy storage.">蒋加兴教授主要研究共轭多孔聚合物的设计、合成与应用。课题组关注材料微观结构对电荷和离子传输的影响，研究方向涵盖有机光催化和电化学储能。</p>
-<a class="out" href="https://hhxy.jhun.edu.cn/80/2c/c7772a229420/page.htm" data-en="University profile">学院个人主页</a>
-</div>
-<div id="news">
-<h2><span data-en="News">学术动态</span><small>News</small></h2>
-<div class="news">
-<a href="https://international.jhun.edu.cn/97/32/c2332a235314/pagem.htm"><time>2026-11-17</time><span data-en="Prof. Jiang presents the school’s research to visitors from the Institute of Materials Science of Barcelona">巴塞罗那材料研究所来访，蒋加兴教授介绍学院科研平台及研究成果</span></a>
-<a href="https://news.jhun.edu.cn/7a/59/c8086a227929/page.htm"><time>2026-04-30</time><span data-en="Prof. Jiang speaks at the 2026 symposium on functional organic molecules at Jianghan University">蒋加兴教授在江汉大学功能有机分子创制与应用研讨会上作报告</span></a>
-<a href="https://news.jhun.edu.cn/56/2a/c8086a218666/page.htm"><time>2025-09-16</time><span data-en="Jianghan University highlights the group’s work on polymer photocatalysts and energy storage">江汉大学报道课题组在有机多孔聚合物光催化与储能领域的系列成果</span></a>
-<a href="https://news.jhun.edu.cn/53/5d/c8086a217949/page.htm"><time>2025-09-04</time><span data-en="Prof. Jiang co-chairs the fifth international symposium on porous organic polymers">蒋加兴教授担任第五届国际多孔有机聚合物学术研讨会共同主席</span></a>
-</div></div></div>
-</section>
-<section id="publications" class="wrap">
-<div class="line"><h2><span data-en="Selected publications">论文选读</span><small>Selected publications</small></h2>
-<span id="count" role="status"></span></div>
-<div class="filters">
-<input type="search" id="query" placeholder="搜索论文题目、作者、期刊或 DOI" aria-label="搜索论文 / Search publications">
-<select id="year" aria-label="卷期年份 / Issue year"><option value="" data-en="All years">全部年份</option></select>
-<select id="topic" aria-label="研究方向 / Topic"><option value="" data-en="All topics">全部方向</option><option value="h" data-en="Hydrogen">光催化制氢</option><option value="p" data-en="Hydrogen peroxide">过氧化氢</option><option value="b" data-en="Energy storage">有机储能</option></select>
-<button id="clear" data-en="Clear">重置</button>
-</div>
-<div id="papers"></div>
-<p id="empty" hidden data-en="No matches. Try a different keyword or clear the filters.">没有匹配的论文，请更换关键词或重置筛选条件。</p>
-<button id="more"></button>
-</section>
-<section class="tint" id="join">
-<div class="contact wrap">
-<div>
-<h2><span data-en="Join us">加入我们</span><small>Join us</small></h2>
-<p data-en="Interested in porous polymers, photocatalysis or organic electrodes? Visit Jianghan University’s graduate admissions pages for current programmes, eligibility and deadlines.">如果你对多孔聚合物、光催化或有机电极感兴趣，可以从上面的论文了解课题组。招生专业、报考条件和时间以江汉大学研究生院当年公告为准。</p>
-<a class="out" href="https://gs.jhun.edu.cn/1956/main.psp" data-en="Graduate admissions">研究生招生信息</a>
-</div>
-<div>
-<h3 data-en="Research enquiries">学术交流与联系</h3>
-<a class="mail" href="mailto:jiaxing@jhun.edu.cn">jiaxing@jhun.edu.cn</a>
-<p data-en="School of Optoelectronic Materials &amp; Technology, Jianghan University, Wuhan 430056, China">湖北省武汉市经济技术开发区 · 江汉大学光电材料与技术学院，430056</p>
-</div>
-</div></section>
-</main>
-<footer><div class="line wrap"><span data-en="Jiang Research Group · Unofficial preview">蒋加兴课题组 · 非官方预览版</span><div class="flex"><a href="https://www.jhun.edu.cn/" data-en="Jianghan University">江汉大学</a><a href="https://hhxy.jhun.edu.cn/" data-en="School">学院官网</a><a href="#home" data-en="Top ↑">回到顶部 ↑</a></div></div></footer>
+<dialog id="route" aria-label="合成路线 / Synthesis"><div class="line"><h3 data-en="Scheme 1 · Synthesis">Scheme 1 · 合成路线</h3><a href="Dc-Py-TP-BTDO.png" target="_blank" rel="noopener" data-en="Original ↗">查看原图 ↗</a><button id="closeRoute" aria-label="关闭 / Close">×</button></div><div class="credit">Han, C. et al. <i>ACS Catalysis</i> 2023, 13, 204–212. Scheme 1, p. 205. <a href="https://doi.org/10.1021/acscatal.2c04993" target="_blank" rel="noopener">10.1021/acscatal.2c04993 ↗</a></div><img id="scheme" width="1047" height="1039" alt="Dc-TP-BTDO / Py-TP-BTDO"></dialog>
 <script>
 // Issue year, topic, journal, title, authors in publication order, DOI.
 const entries=[
+[2026,'f','Nature Communications','A nanographene-like hydrogen-bonded organic framework for direct atomic visualization of molecular adsorption','Xunliang Hu, Zhen Zhan, Min Hu, Ruixue Sun, Wenyan Ma, Guozhen Zhang, Bien Tan, Songhua Cai, Jia-Xing Jiang','10.1038/s41467-026-81315-9'],
 [2026,'p','Journal of Materials Chemistry A','Molecular fusion in covalent organic frameworks promotes oxygen reduction and water oxidation for efficient photocatalytic H₂O₂ production','Lin Wang, Hang Chi, Peng Han, Qiuyan Ma, Jia-Xing Jiang, Shiyong Gao, Yong Zhang','10.1039/D6TA01297C'],
 [2026,'p','Advanced Functional Materials','Structural Dissimilation of Spirobifluorene-Based Conjugated Microporous Polymers for Efficient Overall Photoproduction of Hydrogen Peroxide','Siteng Zhu, Xuelu He, Lin Wang, Wenyan Ma, Can Liu, Yong Zhang, Xunliang Hu, Jia-Xing Jiang','10.1002/adfm.202519832'],
 [2025,'b','Chemical Communications','Suspending redox-active phenothiazine on a conjugated polythiophene cathode for aluminum dual-ion batteries','Ran Zhou, Wenyan Ma, Shiqi Zhang, Xiaolei Yuan, Jincan Cui, Heng Wang, Yu Chen, Jia-Xing Jiang, Chong Zhang','10.1039/D5CC05811B'],
@@ -398,6 +551,7 @@ const entries=[
 [2024,'b','Advanced Materials','Regulating the Double-Way Traffic of Cations and Anions in Ambipolar Polymer Cathodes for High-Performing Aluminum Dual-Ion Batteries','Lian-Wei Luo, Chong Zhang, Wenyan Ma, Changzhi Han, Xuan Ai, Yu Chen, Yunhua Xu, Xiulei Ji, Jia-Xing Jiang','10.1002/adma.202406106'],
 [2024,'b','ChemSusChem','Towards Durable and High-Rate Rechargeable Aluminum Dual-ion Batteries via a Crosslinked Diphenylphenazine-based Conjugated Polymer Cathode','Wenyan Ma, Pengchao Zhang, Linting Tang, Mantang Ge, Yunpeng Qi, Yu Chen, Chong Zhang, Jia-Xing Jiang','10.1002/cssc.202301725'],
 [2024,'h','Journal of Colloid and Interface Science','Rational design of triazine-based conjugated polymers with enhanced charge separation ability for photocatalytic hydrogen evolution','Changzhi Han, Jiaxin Ma, Xuan Ai, Feng Shi, Chong Zhang, Daodao Hu, Jia-Xing Jiang','10.1016/j.jcis.2024.01.028'],
+[2023,'h','ACS Catalysis','Rational Design of Conjugated Microporous Polymer Photocatalysts with Definite D–π–A Structures for Ultrahigh Photocatalytic Hydrogen Evolution Activity under Natural Sunlight','Changzhi Han, Sihui Xiang, Shenglin Jin, Chong Zhang, Jia-Xing Jiang','10.1021/acscatal.2c04993'],
 [2023,'h','ACS Applied Materials & Interfaces','Molecular Engineering in D-π-A-A-Type Conjugated Microporous Polymers for Boosting Photocatalytic Hydrogen Evolution','Changzhi Han, Liwen Hu, Shenglin Jin, Jiaxin Ma, Jia-Xing Jiang, Chong Zhang','10.1021/acsami.3c07699']
 ];
 const $=id=>document.getElementById(id);
@@ -407,11 +561,11 @@ const query=$('query'),year=$('year'),topic=$('topic'),more=$('more'),menu=$('me
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let en=false,full=false,run=!reduced.matches,drag=null,ax=.78,ay=.1;
 for(const y of new Set(entries.map(item=>item[0])))year.add(new Option(y,y));
-const keywords={p:'过氧化氢 双氧水 光催化 h2o2 hydrogen peroxide',h:'制氢 产氢 光催化 h2 hydrogen evolution',b:'有机储能 电池 正极 电极 energy storage'};
+const keywords={f:'NG-HOF 氢键 结构成像 碘分子 吸附 多孔框架',p:'过氧化氢 双氧水 光催化 h2o2 hydrogen peroxide',h:'制氢 产氢 光催化 h2 hydrogen evolution',b:'有机储能 电池 正极 电极 energy storage'};
 function clean(q){return q.toLowerCase().normalize('NFKC').replace(/[-‐‑\s]/g,'')}
 function render(){
- const q=clean(query.value.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi[:：])/i,'').replace(/朱思腾/g,'Siteng Zhu').replace(/何雪璐/g,'Xuelu He').replace(/螺二芴/g,'spirobifluorene'));
- const filtered=entries.filter(row=>(!year.value||row[0]==year.value)&&(!topic.value||row[1]===topic.value)&&clean(row.join(' ')+keywords[row[1]]+' 蒋加兴').includes(q));
+ const q=clean(query.value.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi[:：])/i,'').replace(/胡勋亮/g,'Xunliang Hu').replace(/马雯燕/g,'Wenyan Ma').replace(/朱思腾/g,'Siteng Zhu').replace(/何雪璐/g,'Xuelu He').replace(/螺二芴/g,'spirobifluorene'));
+ const filtered=entries.filter(row=>(!year.value||row[0]==year.value)&&(!topic.value||row[1]===topic.value)&&clean(row.join(' ')+keywords[row[1]]+' 蒋加兴'+(row[5]==='10.1021/acscatal.2c04993'?' Dc-TP-BTDO Py-TP-BTDO TP BTDO 芘 噻吩':'')).includes(q));
  const list=full?filtered:filtered.slice(0,5);
  $('count').textContent=en?list.length+' of '+filtered.length+' papers · Issue year':'按卷期年份排列　'+list.length+' / '+filtered.length+' 篇';
  $('papers').replaceChildren();
@@ -427,7 +581,8 @@ function render(){
   el('small').textContent=topic.querySelector('[value="'+t+'"]').textContent;
   el('.doi').ariaLabel='DOI '+doi;
   el('.doi').title=doi;
-  for(const a of article.querySelectorAll('a'))a.href='https://doi.org/'+doi;
+  for(const a of article.querySelectorAll('a'))a.href=t==='f'?'https://www.nature.com/articles/s41467-026-81315-9':'https://doi.org/'+doi;
+  if(t==='f'){el('.doi').textContent=en?'Paper':'原文';el('small').textContent+=' · '+doi}
   $('papers').append(article);
  }
  $('empty').hidden=!!filtered.length;
@@ -452,7 +607,7 @@ function active(){
  let a=links[0];
  for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<150)a=l;
  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)a=links.at(-1);
- if(innerWidth>850&&a.hash==='#news')a=location.hash==='#news'?a:links[2];
+
  links.forEach(l=>l.classList.toggle('current',l===a));
 }
 addEventListener('scroll',active,{passive:true});addEventListener('hashchange',active);
@@ -461,7 +616,7 @@ function language(english){
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=en?el.dataset.en:el.dataset.zh});
 
  query.placeholder=en?'Title, author, journal or DOI':'搜索论文题目、作者、期刊或 DOI';
- updateControls();render();active();draw();
+ updateControls();render();active();draw();refresh5();
 }
 langBtn.onclick=()=>{language(!en);try{localStorage.setItem('jiang-group-lang',en?'en':'zh')}catch{}};
 
@@ -665,7 +820,7 @@ document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{
 });
 function expand(){
  const on=fig.classList.toggle('wide');
- for(const el of document.querySelectorAll('header,footer,main>section:not(#home),.copy'))el.inert=on;
+ for(const el of document.querySelectorAll('header,footer,main'))el.inert=on;
  if(on){fig.setAttribute('role','dialog');fig.setAttribute('aria-modal','true')}
  else{fig.removeAttribute('role');fig.removeAttribute('aria-modal')}
  if(!on&&opener){opener.focus({preventScroll:true});opener=null}
@@ -862,7 +1017,7 @@ const watch=new IntersectionObserver(list=>{
  schedule();
 });
 const redraw=new ResizeObserver(()=>{
- draw();fieldFrame(phase);
+ draw();
  scenes.forEach((c,i)=>illustration(c,i,sceneTime));
 });
 let phase=0,sceneTime=0,frameID=0,prev=0;
@@ -879,7 +1034,7 @@ function frame(now){
    const delta=dt*.37;
    ax+=.61*delta;ay+=.32*(S(.73*(yaw+delta))-S(.73*yaw));
    yaw+=delta;
-   if(!fig.classList.contains('wide'))fieldFrame(phase);
+
    draw();
   }
   if(playing&&!fig.classList.contains('wide')){
@@ -902,6 +1057,271 @@ if(!reduced.matches&&'IntersectionObserver' in window){
  }),{threshold:.08});
  document.querySelectorAll('.profile,#news,#publications .line,.contact').forEach(el=>show.observe(el));
 }
+
+// Connectivity graphics derived from the group's synthesis diagram.
+// Coordinates here are drawing units, not a crystal structure or a simulated trajectory.
+const hex=(x,y,r)=>Array.from({length:6},(_,i)=>[x+r*C(i*TAU/6),y+r*S(i*TAU/6)]);
+const colors5=['#6eafff','#56efb6','#ff767d','#f1d698','#d1afff','#82eaf2'];
+const smooth5=x=>{const t=clamp(x,0,1);return t*t*(3-2*t)};
+function graph(){
+ const dots=[],lines=[],faces=[],keys=new Map(),used=new Set();
+ function point(x,y,z,t,w=1){
+  let key=[Math.round(x*100),Math.round(y*100),Math.round(z*100)].join();
+  if(!keys.has(key)){keys.set(key,dots.length);dots.push([x,y,z,t,w])}
+  return keys.get(key);
+ }
+ function line(a,b,t,weak=false){
+  const key=Math.min(a,b)+':'+Math.max(a,b);
+  if(!used.has(key)){used.add(key);lines.push([a,b,t,weak])}
+ }
+ function polygon(ids,t){faces.push([ids,t]);ids.forEach((a,i)=>line(a,ids[(i+1)%ids.length],t))}
+ return {dots,lines,faces,point,line,polygon}
+}
+function polymer(py){
+ const R=19,u=R*Math.sqrt(3)/2,dx=199,dy=py?243:309;
+ const parts=[],nodes=new Map();
+ function node(i,j,depth){
+  const tag=i+':'+j;
+  if(nodes.has(tag))return;
+  const g=graph(),x=i*dx,y=j*dy;
+  const centers=py?[[0,-2*u],[0,2*u],[-28.5,0],[28.5,0]]:[[0,-u],[0,u],[-28.5,-2*u],[28.5,-2*u],[-28.5,2*u],[28.5,2*u]];
+  for(const [cx,cy] of centers)g.polygon(hex(cx,cy,R).map(([a,b])=>g.point(x+a,y+b,0,0)),0);
+  parts.push({g,depth,x,y});nodes.set(tag,true);
+ }
+ function arm(i,j,sx,sy,depth){
+  const g=graph(),x=i*dx,y=j*dy;
+  const start=[x+38*sx,y+sy*u*(py?1:3)],end=[x+(dx-38)*sx,y+sy*(dy-u*(py?1:3))];
+  const p=(a,b,t=2,r=1,z=0)=>g.point(start[0]+(end[0]-start[0])*(242-a)/123,start[1]+(end[1]-start[1])*(b-388)/207,z,t,r);
+  const join=(a,b,t=5)=>g.line(a,b,t);
+  const first=p(232,405,1),second=p(219,433,1),third=p(142,550,1),fourth=p(129,579,1);
+  g.polygon([first,p(246,418,1),p(238,436,1),second,p(215,414,3,1.35)],1);
+  g.polygon([third,p(147,568,3,1.35),fourth,p(115,564,1),p(123,547,1)],1);
+  const a=p(207,453),b=p(181,473),c=p(192,489),d=p(181,505),e=p(163,500),f=p(153,531);
+  g.polygon([a,p(219,469),p(212,486),c,b,p(188,455)],2);
+  g.polygon([f,p(149,513),e,d,p(186,523),p(172,537)],2);
+  const s=p(164,480,3,1.35);
+  g.polygon([s,b,c,d,e],2);
+  join(s,p(154,467,2,1.18,13),2);join(s,p(148,480,2,1.18,-13),2);
+  join(p(242,388,0),first);join(second,a);join(f,third);join(fourth,p(119,595,0));
+  parts.push({g,depth,x:x+sx*dx/2,y:y+sy*dy/2});
+ }
+ const seen=new Set();
+ for(const [i,j,level] of [[0,0,0],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1],[2,0,2],[-2,0,2],[0,-2,2],[0,2,2]]){
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+   node(i,j+sy,level*2);node(i+sx,j,level*2);
+   const tag=[2*i+sx,2*j+sy].join();
+   if(!seen.has(tag)){arm(i,j+sy,sx,-sy,level*2-Number(level>0));seen.add(tag)}
+  }
+ }
+ return parts;
+}
+const lattices=[polymer(false),polymer(true)];
+// A drawn HBC core and paired carboxyl groups around a triangular pore.
+function makeHof(){
+ const g=graph(),D=194,ring=8;
+ const pts=[[0,-D/Math.sqrt(3)],[D/2,D/Math.sqrt(12)],[-D/2,D/Math.sqrt(12)]];
+ for(let [x,y] of pts){
+  const core=(a,b)=>g.polygon(hex(x+a,y+b,ring).map(([i,j])=>g.point(i,j,0,5)),5);
+  core(0,0);
+  for(let k=0;k<6;k++){
+   const ang=k*TAU/6,theta=ang+TAU/12;
+   core(ring*Math.sqrt(3)*C(theta),ring*Math.sqrt(3)*S(theta));
+   core(3*ring*C(ang),3*ring*S(ang));
+   const P=(a,b,t=5,w=1)=>g.point(x+a*C(ang)-b*S(ang),y+a*S(ang)+b*C(ang),0,t,w);
+   const sub=hex(50,0,ring).map(([a,b])=>P(a,b));
+   g.polygon(sub,5);g.line(P(32,0),sub[3],5);g.line(sub[0],P(70,0),5);
+   for(const side of [-1,1]){
+    const o=P(78,side*6,2,1.4);g.line(P(70,0),o,2);
+    if(pts.some(([a,b])=>Math.hypot(a-x-D*C(ang),b-y-D*S(ang))<.1))
+     g.line(o,P(D-78,side*6,2,1.4),3,true);
+   }
+  }
+ }
+ return g;
+}
+const hofMesh=makeHof();
+const sprite5=colors5.map(color=>{
+ const c=document.createElement('canvas');c.width=c.height=48;
+ const g=c.getContext('2d'),a=g.createRadialGradient(16,13,2,24,24,23);
+ a.addColorStop(0,'#ffffff');a.addColorStop(.29,color);a.addColorStop(.8,color+'96');a.addColorStop(1,color);
+ g.beginPath();g.arc(24,24,23,0,TAU);g.fillStyle='#001125';g.fill();g.fillStyle=a;g.fill();return c;
+});
+function projection(c,scale,angle,tilt,pan=0){
+ const w=c.clientWidth,h=c.clientHeight;fit(c,w,h,1.8);
+ const g=c.getContext('2d');g.setTransform(c.width/w,0,0,c.height/h,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h/2);
+ g.lineCap='round';g.lineJoin='round';
+ const ca=C(angle),sa=S(angle),ct=C(tilt),st=S(tilt);
+ function project(x,y,z=0){
+  const a=x*ca-y*sa,b=x*sa+y*ca,d=b*st+z*ct;
+  const f=scale/(1-d*scale/(h*3.7));
+  return [a*f,(b*ct-z*st)*f+pan,f,d];
+ }
+ function drawMesh(data,alpha,radius,z=0,shift=0,ox=0,oy=0){
+  if(alpha<.001)return;
+  const points=data.dots.map(([x,y,v,t,r])=>project(x+ox*shift,y+oy*shift,z+v));
+  g.globalAlpha=alpha*.20;
+  for(const [ids,t] of data.faces){g.fillStyle=colors5[t];g.beginPath();for(const id of ids)g.lineTo(points[id][0],points[id][1]);g.closePath();g.fill()}
+  g.globalAlpha=alpha*.95;
+  for(const [i,j,t,dashed] of data.lines){
+   const a=points[i],b=points[j];g.strokeStyle=colors5[t];
+   g.lineWidth=Math.max(.85,a[2]*radius*.54);
+   if(dashed)g.setLineDash([2,4]);
+   g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+   if(dashed)g.setLineDash([]);
+  }
+  g.globalAlpha=alpha;
+  for(let i=0;i<points.length;i++){
+   const [x,y,k]=points[i],r=Math.max(.85,k*radius*data.dots[i][4]);g.drawImage(sprite5[data.dots[i][3]],x-r,y-r,2*r,2*r);
+  }
+  g.globalAlpha=1;
+ }
+ return {g,project,drawMesh,w,h};
+}
+
+const net=$('net'),hof=$('hof'),topPanel=$('home'),nc=$('nghof');
+let material5=0,tilt5=0,twist5=0,drag5=null,spin5=!reduced.matches,tt5=0,tick5=0,time5=0,stage5=-1,minimal5=1;
+function netFrame(p){
+ const u=smooth5(p),w=net.clientWidth,h=net.clientHeight;
+ const z=Math.min(w/650,h/(material5?583:725))*(1-.51*u);
+ const angle=.29-.91*u+twist5+.08*S(tt5*.53),slant=.41+.29*u+tilt5+.12*S(tt5*.7);
+ const {g,project,drawMesh}=projection(net,z,angle,slant);
+ glow(g,0,0,Math.min(w,h)*.49,'#0874ae45');
+ const parts=lattices[material5];
+ for(let j=parts.length-1;j>=0;j--){
+  const {g:data,x,y,depth}=parts[j],k=depth?smooth5((p-.11*(depth-1))/.48):1;
+  const alpha=depth?(.05+(depth<=2?.82:.47)*k):1;
+  drawMesh(data,alpha,5.9,0,.36*(1-k),x,y);
+ }
+ const v=project(0,0,0);
+ g.textAlign='center';g.font='600 '+Math.max(12,Math.min(22,w*.036))+'px "Segoe UI",sans-serif';
+ g.fillStyle='#c5f2fc';g.globalAlpha=1-smooth5(p/.44);
+ g.fillText(material5?'Py-TP-BTDO':'Dc-TP-BTDO',v[0],v[1]+6);
+ g.globalAlpha=1;
+}
+const notes5=[
+ ['以六苯并蔻为核心的构筑单元通过羧基间的氢键连接，围出三角形孔隙。','Carboxyl groups form hydrogen bonds between hexabenzocoronene-based units, creating triangular openings.'],
+ ['平面芳香核心之间的 π–π 相互作用使相邻层紧密堆叠，孔隙沿层间方向连成孔道。','The flat aromatic cores stack through π–π interactions. Openings in neighbouring layers align to form channels.'],
+ ['随着碘负载量增加，研究者先在三角形孔道的顶角附近观察到碘分子，随后在更多位点观察到吸附。','As iodine loading increases, molecules occupy sites near the corners of the triangular channels first, then additional sites.']
+];
+function hofFrame(p){
+ const i=p<.29?0:p<.62?1:2,a=smooth5((p-.13)/.47),b=smooth5((p-.55)/.4);
+ const f=Math.min(hof.clientWidth/431,hof.clientHeight/420);
+ const {g,project,drawMesh}=projection(hof,f*(1+.11*b),-.11+p*.27,.05+a*.88-b*.58);
+ for(let l=3;l>0;l--)drawMesh(hofMesh,a*(.78-l*.15),2.4,-l*(26+22*(1-a)));
+ drawMesh(hofMesh,1,2.48);
+ for(let m=0;m<6;m++){
+  const k=smooth5((p-.595-m*.055)/.112);if(!k)continue;
+  const theta=TAU*[0,2,4,1,3,5][m]/6-Math.PI/2;
+  for(const dx of [-1,1]){
+   const d=m<3?43:22;
+   const [x,y,s]=project(d*C(theta)+dx*5*S(theta),d*S(theta)-dx*5*C(theta),120*(1-k)+5);
+   g.globalAlpha=k;glow(g,x,y,s*22,'#b889ffb0');
+   const r=s*6.9;g.drawImage(sprite5[4],x-r,y-r,2*r,2*r);
+  }
+ }
+ g.globalAlpha=1;
+ if(i!==stage5){stage5=i;$('step-note').textContent=notes5[i][+en];
+  document.querySelectorAll('[data-phase]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.phase===i));
+  if(!reduced.matches)$('step-note').animate([{opacity:.35},{opacity:1}],{duration:300});
+ }
+}
+const bar5=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'));
+function arrange5(){
+ for(const chapter of [topPanel,nc]){
+  const pin=chapter.firstElementChild,h=pin.offsetHeight;
+  chapter.style.setProperty('--panel',h+'px');
+  pin.style.top=Math.min(bar5(),innerHeight-h)+'px';
+ }
+ request5();
+}
+function measure5(el){
+ const rect=el.getBoundingClientRect(),pin=el.firstElementChild;
+ return {on:rect.top<innerHeight&&rect.bottom>0,p:clamp((parseFloat(pin.style.top||'0')-rect.top)/Math.max(1,rect.height-pin.offsetHeight),0,1)};
+}
+let last5=-100,dirty5=true;
+function frame5(now){
+ tick5=0;
+ if(document.hidden||fig.classList.contains('wide')||$('route').open)return;
+ const a=measure5(topPanel),b=measure5(nc);
+ const move=a.on&&spin5&&!reduced.matches;
+ if(a.on&&(dirty5||move&&now-last5>=38)){
+  if(move)tt5+=Math.min(.08,(now-time5)*.001);
+  time5=now;last5=now;
+  const p=reduced.matches?0:a.p,v=smooth5((p-.28)/.20);
+  if(dirty5){
+   topPanel.style.setProperty('--cover',v<.5?1-v*.75:0);topPanel.style.setProperty('--next',v<.5?0:.25+v*.75);
+   topPanel.style.setProperty('--dy',-v*32+'px');topPanel.style.setProperty('--in',(1-v)*30+'px');
+   topPanel.style.setProperty('--pct',p);
+   const intro=topPanel.querySelector('.copy'),detail=topPanel.querySelector('.second');
+   if(intro.inert!==(v>.5)){intro.inert=v>.5;detail.inert=v<=.5}
+  }
+  fieldFrame(tt5);netFrame(reduced.matches?.45:p);
+ }
+ if(b.on&&dirty5){const p=reduced.matches?minimal5:b.p;nc.style.setProperty('--pct',p);hofFrame(p)}
+ dirty5=false;
+ if(move)tick5=requestAnimationFrame(frame5);
+}
+function request5(){dirty5=true;if(!tick5)tick5=requestAnimationFrame(frame5)}
+function chemistry(){
+ const donor=material5?(en?'pyrene (Py)':'芘（Py）'):(en?'dibenzo[g,p]chrysene (Dc)':'dibenzo[g,p]chrysene（Dc）');
+ $('chem-note').textContent=en?'In '+(material5?'Py':'Dc')+'-TP-BTDO, '+donor+' is the electron donor. Thiophene bridges the donor and the dibenzothiophene dioxide acceptor.':'蓝色的'+donor+'是电子给体，绿色的噻吩（TP）作为 π 桥，连接给体与红色的二苯并噻吩二氧化物（BTDO）受体。';
+}
+function refresh5(){
+ chemistry();
+ stage5=-1;
+ $('still').textContent=spin5?(en?'Pause':'暂停'):(en?'Play':'播放');
+ $('still').hidden=reduced.matches;
+ $('step-note').textContent=notes5[0][+en];
+ arrange5();
+}
+for(const [i,id] of ['dc','py'].entries())$(id).onclick=()=>{
+ material5=i;chemistry();twist5=0;tilt5=0;
+ $('dc').setAttribute('aria-pressed',i===0);$('py').setAttribute('aria-pressed',i===1);
+ if(!reduced.matches)net.animate([{opacity:.4},{opacity:1}],{duration:230});request5()
+};
+$('still').onclick=()=>{spin5=!spin5;refresh5()};
+net.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;net.setPointerCapture(e.pointerId);drag5=[e.clientX,e.clientY]};
+net.onpointermove=e=>{
+ if(!drag5||!e.isPrimary)return;
+ twist5+=(e.clientX-drag5[0])*.007;tilt5=clamp(tilt5+(e.clientY-drag5[1])*.005,-1,.39);
+ drag5=[e.clientX,e.clientY];request5();
+};
+net.onlostpointercapture=net.onpointercancel=()=>drag5=null;
+net.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();twist5+=e.key==='ArrowLeft'?-.16:.16;request5()}};
+document.querySelectorAll('[data-phase]').forEach(btn=>btn.onclick=()=>{
+ minimal5=[.04,.54,1][+btn.dataset.phase];
+ if(!reduced.matches){
+  const target=scrollY+nc.getBoundingClientRect().top-parseFloat(nc.firstElementChild.style.top)+minimal5*(nc.offsetHeight-nc.firstElementChild.offsetHeight);
+  scrollTo({top:target,behavior:'smooth'});
+ }
+ request5();
+});
+const route=$('route');
+$('viewRoute').onclick=()=>{if(!$('scheme').hasAttribute('src'))$('scheme').src='Dc-Py-TP-BTDO.png';route.showModal()};
+route.onclose=request5;
+$('closeRoute').onclick=()=>route.close();
+route.onclick=e=>{if(e.target===route)route.close()};
+document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{
+ resetFilters();query.value=b.dataset.who;full=true;render();location.hash='publications';$('publications').scrollIntoView()
+});
+addEventListener('scroll',request5,{passive:true});
+addEventListener('resize',arrange5);document.addEventListener('visibilitychange',request5);
+document.addEventListener('click',request5);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')request5()});
+reduced.addEventListener('change',refresh5);
+const observe5=new ResizeObserver(arrange5);observe5.observe(topPanel.firstElementChild);observe5.observe(nc.firstElementChild);
+
+$('copyTitle').onclick=async()=>{
+ const title=entries[0][3];
+ try{
+  await navigator.clipboard.writeText(title);$('copyOK').textContent=en?'Copied':'已复制';
+  setTimeout(()=>$('copyOK').textContent='',2500);
+ }catch{
+  const f=$('fallbackTitle');f.textContent=title;f.hidden=false;
+  const r=document.createRange();r.selectNodeContents(f);const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+ }
+};
+
 let pref=false;try{pref=localStorage.getItem('jiang-group-lang')==='en'}catch{}
 resetView();language(pref);progress();
 </script>
