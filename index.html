@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
-<link rel="stylesheet" href="assets/home.css">
-<script defer src="assets/home.js"></script>
+<link rel="stylesheet" href="assets/home.css?v=8">
+<script defer src="assets/home.js?v=8"></script>
 </head>
 <body class="index">
 <header>
@@ -24,7 +24,6 @@
 <a href="faculty.html" data-en="Faculty">团队教师</a>
 <a href="news.html" data-en="News">学术动态</a>
 <a href="publications.html" data-en="Publications">论文成果</a>
-<a href="ng-hof.html" data-en="NG-HOF">NG-HOF</a>
 <a href="join.html" data-en="Join us">加入我们</a>
 </nav>
 <div class="controls">
@@ -91,9 +90,9 @@
 <a href="https://international.jhun.edu.cn/97/32/c2332a235314/pagem.htm" target="_blank" rel="noopener" class="out" data-en="Photo · JHUN International Office">图源 · 江汉大学国际交流与合作处</a></figcaption>
 </figure>
 <figure>
-<img loading="lazy" decoding="async" src="assets/spectroscopy.webp" width="379" height="286" alt="江汉大学师生参加光谱仪器实操培训" data-alt="Students and staff receiving hands-on spectroscopy training">
-<figcaption><strong data-en="Hands-on spectroscopy training at Jianghan University">江汉大学光谱仪器实操培训</strong>
-<a href="https://news.jhun.edu.cn/42/79/c2716a213625/page.htm" target="_blank" rel="noopener" class="out" data-en="Photo · Jianghan University News">图源 · 江大新闻网</a></figcaption>
+<img loading="lazy" decoding="async" src="assets/academic-visit.webp" width="1600" height="1200" alt="蒋加兴教授与曹镛院士、马於光院士等合影" data-alt="Prof. Jia-Xing Jiang with Academicians Yong Cao, Yuguang Ma and colleagues">
+<figcaption><strong data-en="Prof. Jia-Xing Jiang with Academicians Yong Cao and Yuguang Ma">蒋加兴教授与曹镛院士、马於光院士合影</strong>
+<a href="assets/academic-visit.webp" target="_blank" rel="noopener" class="out" data-en="View full photo">查看完整照片</a></figcaption>
 </figure>
 </div>
 <div class="album-nav">
@@ -105,23 +104,24 @@
 </div>
 </section>
 
-<section class="light-lab" aria-labelledby="light-title">
-<div class="wrap optics-layout">
-<div class="light-copy">
-<h2 id="light-title" data-en="Light and photon energy">光的波长与能量</h2>
-<p data-en="A photon of blue light carries more energy than a photon of red light. Move the slider to compare wavelengths. In a photocatalyst, the reaction also depends on how the material absorbs light and separates charges.">一个蓝光光子比一个红光光子携带更多能量。拖动光谱尺，看看波长缩短时，单个光子的能量如何变化。实际的光催化效果还取决于材料的吸光能力和电荷分离效率等因素。</p>
-<a href="hydrogen.html" class="jump" data-en="Explore hydrogen evolution">了解光催化制氢</a>
+<section class="pore-lab" aria-labelledby="pore-title">
+<div class="wrap pore-layout">
+<div class="pore-copy">
+<h2 id="pore-title" data-en="Inside porous materials">认识多孔材料</h2>
+<p data-en="Porous materials contain tiny cavities and channels. Their inner walls provide surfaces where molecules can adsorb. The size of an opening helps determine which molecules can enter.">多孔材料的内部有许多细小的空腔和通道。孔壁为分子提供了可以吸附的表面，孔口的大小则会影响哪些分子能够进入。</p>
+<p data-en="In conjugated microporous polymers, the shape of the building blocks and how they connect help determine the pore structure.">以课题组研究的共轭微孔聚合物为例，改变分子单元的形状和连接方式，就能调节孔隙结构。</p>
+<a href="hydrogen.html" class="jump" data-en="Explore a polymer network in 3D">查看聚合物三维网络</a>
 </div>
-<div class="optics">
-<div class="readings">
-<div><label for="wavelength" data-en="Wavelength">波长</label><div><output for="wavelength" id="nm">480</output> nm</div></div>
-<div><span data-en="Photon energy">单个光子的能量</span><div><output for="wavelength" id="energy">2.58</output> eV</div></div>
-<a class="equation" href="https://physics.nist.gov/cuu/pdf/wall_2022.pdf" target="_blank" rel="noopener" aria-label="能量与波长公式 / NIST CODATA">E = hc / λ <sup>↗</sup></a>
+<div class="pore-demo">
+<div class="pore-head"><label for="diameter" data-en="Pore diameter">孔径</label><div><output for="diameter" id="size">1</output> nm</div><strong id="kind">微孔</strong></div>
+<canvas id="pores" aria-hidden="true"></canvas>
+<div class="presets">
+<button data-size="1"><span data-en="Micropores">微孔</span><small>&lt; 2 nm</small></button>
+<button data-size="10"><span data-en="Mesopores">介孔</span><small>2–50 nm</small></button>
+<button data-size="80"><span data-en="Macropores">大孔</span><small>&gt; 50 nm</small></button>
 </div>
-<canvas id="wave" aria-hidden="true"></canvas>
-<div class="spectrum"><input type="range" min="400" max="700" value="480" id="wavelength" step="1" aria-describedby="light-note"></div>
-<div class="scale" aria-hidden="true"><span>400</span><span>450</span><span>500</span><span>550</span><span>600</span><span>650</span><span>700 nm</span></div>
-<div id="light-note" data-en="Illustrative colours and wave. Energy is calculated from the vacuum wavelength.">波形和颜色为示意，光子能量按真空波长计算。</div>
+<input type="range" min="0" max="300" step="1" value="50" id="diameter" aria-describedby="pore-note">
+<div id="pore-note"><span data-en="Drag or select a pore class. The illustration is not to scale.">拖动滑块或点选孔型。孔道示意图不按实际比例绘制。</span> <a href="https://doi.org/10.1515/pac-2014-1117" target="_blank" rel="noopener" data-en="IUPAC classification ↗">IUPAC 分类 ↗</a></div>
 </div>
 </div>
 </section>
