@@ -71,6 +71,25 @@ wide.onclose=()=>{
   $('expand').focus({preventScroll:true});
   redraw();
 };
+// A browser can suppress the next click just after a pinch. Handle a
+// stationary one-finger tap directly when the viewer owns touch gestures.
+let tap;
+wide.addEventListener('touchstart',e=>{
+  const button=e.target.closest('button');
+  tap=button&&e.touches.length===1 ? {button,start:e.touches[0]} : null;
+},{passive:true});
+wide.addEventListener('touchcancel',()=>{tap=null});
+wide.addEventListener('touchend',e=>{
+  if(!tap)return;
+  const {button,start}=tap;
+  tap=null;
+  const end=e.changedTouches[0];
+  if(e.touches.length||!e.cancelable||end.identifier!==start.identifier)return;
+  if(Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>9)return;
+  if(!button.contains(document.elementFromPoint(end.clientX,end.clientY)))return;
+  e.preventDefault();
+  button.click();
+},{passive:false});
 const fingers=new Map();
 let drag=null,pinch=null;
 function distance(){
