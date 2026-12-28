@@ -8,7 +8,7 @@
 <meta name="description" content="江汉大学蒋加兴课题组，研究共轭多孔聚合物的分子设计、光催化制氢与过氧化氢、有机电极储能。Jia-Xing Jiang Research Group, Jianghan University.">
 <title data-en="Group Members | Jiang Research Group · Jianghan University">课题组成员 | 蒋加兴课题组 · 江汉大学</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
 </head>
@@ -84,57 +84,70 @@
 <button type="button" aria-pressed="false" data-show="phd" data-en="PhD">博士</button>
 <button type="button" aria-pressed="false" data-show="masters" data-en="Academic master’s">学术型硕士</button>
 </div>
+<div class="cohort" role="group" aria-labelledby="current">
+<h3 id="current" data-en="Current students">在读成员</h3>
 <ul class="student-grid">
 <li data-degree="phd">
 <img class="portrait" src="assets/students/dechang-tang.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Dechang Tang">汤德昌</h3>
+<h4 data-en="Dechang Tang">汤德昌</h4>
 <p data-en="PhD student">博士研究生</p>
 </li>
 <li data-degree="masters">
-<img class="portrait" src="assets/students/siteng-zhu.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Siteng Zhu">朱思腾</h3>
-<p data-en="Academic master’s student">学术型硕士</p>
-</li>
-<li data-degree="masters">
 <img class="portrait" src="assets/students/ziming-tu.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Ziming Tu">涂子名</h3>
+<h4 data-en="Ziming Tu">涂子名</h4>
 <p data-en="Academic master’s student">学术型硕士</p>
 </li>
 <li data-degree="masters">
 <img class="portrait" src="assets/students/can-liu.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Can Liu">刘灿</h3>
+<h4 data-en="Can Liu">刘灿</h4>
 <p data-en="Academic master’s student">学术型硕士</p>
 </li>
 <li data-degree="masters">
 <img class="portrait" src="assets/students/mingchao-zhu.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Mingchao Zhu">朱明超</h3>
+<h4 data-en="Mingchao Zhu">朱明超</h4>
 <p data-en="Academic master’s student">学术型硕士</p>
 </li>
 <li data-degree="masters">
 <img class="portrait" src="assets/students/chenlin-zhu.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Chenlin Zhu">朱陈林</h3>
+<h4 data-en="Chenlin Zhu">朱陈林</h4>
 <p data-en="Academic master’s student">学术型硕士</p>
 </li>
 <li data-degree="masters">
 <img class="portrait" src="assets/students/zikang-deng.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Zikang Deng">邓子康</h3>
-<p data-en="Academic master’s student">学术型硕士</p>
-</li>
-<li data-degree="masters">
-<img class="portrait" src="assets/students/xuelu-he.png" width="40" height="40" alt="" loading="lazy">
-<h3 data-en="Xuelu He">何雪璐</h3>
+<h4 data-en="Zikang Deng">邓子康</h4>
 <p data-en="Academic master’s student">学术型硕士</p>
 </li>
 </ul>
+</div>
+<div class="cohort" role="group" aria-labelledby="alumni">
+<h3 id="alumni" data-en="Alumni">已毕业成员</h3>
+<ul class="student-grid">
+<li data-degree="masters">
+<img class="portrait" src="assets/students/siteng-zhu.png" width="40" height="40" alt="" loading="lazy">
+<h4 data-en="Siteng Zhu">朱思腾</h4>
+<p data-en="Academic master’s · 2023 intake">2023 级学术型硕士</p>
+</li>
+<li data-degree="masters">
+<img class="portrait" src="assets/students/xuelu-he.png" width="40" height="40" alt="" loading="lazy">
+<h4 data-en="Xuelu He">何雪璐</h4>
+<p data-en="Academic master’s · 2023 intake">2023 级学术型硕士</p>
+</li>
+</ul>
+</div>
 <script>
 {
   const filters=document.querySelector('.student-filters');
-  const entries=document.querySelectorAll('.student-grid li');
+  const groups=document.querySelectorAll('.cohort');
   filters.hidden=false;
   for(const button of filters.children){
     button.onclick=()=>{
       for(const item of filters.children)item.setAttribute('aria-pressed',String(item===button));
-      for(const entry of entries)entry.hidden=button.dataset.show!=='all'&&entry.dataset.degree!==button.dataset.show;
+      for(const group of groups){
+        for(const entry of group.querySelectorAll('li')){
+          entry.hidden=button.dataset.show!=='all'&&entry.dataset.degree!==button.dataset.show;
+        }
+        group.hidden=!group.querySelector('li:not([hidden])');
+      }
     };
   }
 }

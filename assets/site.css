@@ -126,10 +126,13 @@ footer .links {color:#bed2e5}
 .student-filters {display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .student-filters button {font-size:15px;padding:7px 16px;border-radius:24px;border:1px solid var(--line)}
 .student-filters button[aria-pressed=true],.student-filters button:hover {background:var(--a);color:white;border-color:var(--a)}
-.student-grid {list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 16px;text-align:center;padding:0;margin:32px 0 0}
+.cohort {margin-top:32px}
+.cohort+.cohort {padding-top:28px;border-top:1px solid var(--line)}
+.cohort>h3 {font-size:18px;font-weight:600}
+.student-grid {list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 16px;text-align:center;padding:0;margin:22px 0 0}
 .student-grid .portrait {width:80px;margin:0 auto 10px;border-width:1px}
-.student-grid h3 {color:var(--a);font-size:20px}
-.student-grid p {color:var(--text);font-size:15px;margin-top:5px}
+.student-grid h4 {margin:0;line-height:1.35;color:var(--a);font-size:20px}
+.student-grid p {text-wrap:balance;color:var(--text);font-size:15px;margin-top:5px}
 @media(max-width:935px){
   .student-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -145,7 +148,7 @@ footer .links {color:#bed2e5}
   .student-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
   .student-filters button {font-size:14px;padding:8px 12px}
   .student-grid .portrait {width:70px}
-  .student-grid h3 {font-size:18px}
+  .student-grid h4 {margin:0;line-height:1.35;font-size:18px}
   .student-grid p {font-size:14px}
 }
 .contact {display:grid; grid-template-columns:1fr 1fr; gap:8%}

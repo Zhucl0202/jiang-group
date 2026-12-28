@@ -20,14 +20,53 @@ const figure=$('viewer'),holder=figure.parentElement,wide=$('fullscreen');
 const renderer=$('mol') ? moleculeRenderer($('mol')) : frameworkRenderer($('net')||$('hof'));
 const {canvas}=renderer;
 const view={rotation:renderer.start,zoom:1};
-let frame=0;
-function redraw(){
-  if(frame)return;
-  frame=requestAnimationFrame(()=>{
-    frame=0;
-    if(canvas.clientWidth&&canvas.clientHeight) renderer.draw(view);
-  });
+let frame=0,previousTime=null,ramp=0,inView=false;
+let autoSpin=!reduced.matches;
+const spin=document.createElement('button');
+spin.type='button';
+spin.id='spin';
+figure.querySelector('.tools').append(spin);
+function spinLabel(){
+  const label=autoSpin?(en?'Pause rotation':'暂停旋转'):(en?'Start rotation':'自动旋转');
+  spin.title=label;
+  spin.setAttribute('aria-label',label);
+  spin.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+
+    (autoSpin?'M8 5v14M16 5v14':'M7 5l12 7-12 7Z')+'"/></svg>';
 }
+function setSpin(enabled){
+  autoSpin=enabled;
+  previousTime=null;
+  spinLabel();
+  redraw();
+}
+spin.onclick=()=>setSpin(!autoSpin);
+reduced.addEventListener('change',()=>setSpin(!reduced.matches));
+function redraw(){
+  if(!frame)frame=requestAnimationFrame(render);
+}
+function render(now){
+  frame=0;
+  const running=autoSpin&&inView&&!document.hidden&&!drag&&!fingers.size;
+  if(running&&previousTime!==null){
+    // Ease back into motion without changing the orientation set by the pointer.
+    const dt=clamp((now-previousTime)/1000,0,.08);
+    ramp=Math.min(1,ramp+dt/.38);
+    view.rotation=turn(view.rotation,0,dt*TAU/32*ramp);
+  }
+  previousTime=running?now:null;
+  if(!running)ramp=0;
+  if(canvas.clientWidth&&canvas.clientHeight)renderer.draw(view);
+  if(running)redraw();
+}
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  previousTime=null;
+  redraw();
+}).observe(canvas);
+document.addEventListener('visibilitychange',()=>{
+  previousTime=null;
+  redraw();
+});
 function rotate(x,y) {
   renderer.unselect?.();
   view.rotation=turn(view.rotation,-y,x);
@@ -45,6 +84,7 @@ $('plus').onclick=()=>zoomTo(view.zoom*1.18);
 $('minus').onclick=()=>zoomTo(view.zoom/1.18);
 
 function controls(){
+  spinLabel();
   for(const b of figure.querySelectorAll('[data-tooltip]')){
     b.dataset.zhTitle??=b.title;
     let label=en?b.dataset.tooltip:b.dataset.zhTitle;
@@ -98,6 +138,7 @@ function distance(){
 }
 canvas.onpointerdown=e=>{
   if(e.button!==0)return;
+  previousTime=null;ramp=0;
   if(wide.open&&e.pointerType==='touch'){
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     canvas.setPointerCapture(e.pointerId);
@@ -121,7 +162,7 @@ canvas.onpointermove=e=>{
   if(!drag.moved){
     if(Math.hypot(x,y)<(drag.inlineTouch?9:3))return;
     // Leave a vertical swipe entirely to the browser, including the first pixels.
-    if(drag.inlineTouch&&Math.abs(x)<Math.abs(y)*1.2){drag=null;return}
+    if(drag.inlineTouch&&Math.abs(x)<Math.abs(y)*1.2){drag=null;redraw();return}
     drag.moved=true;
   }
   const rate=3.4/Math.min(canvas.clientWidth,canvas.clientHeight);
@@ -132,6 +173,7 @@ function release(e){
   fingers.delete(e.pointerId);
   if(fingers.size<2)pinch=null;
   if(drag?.id===e.pointerId)drag=null;
+  redraw();
 }
 canvas.onpointercancel=canvas.onlostpointercapture=release;
 canvas.onpointerup=e=>{
