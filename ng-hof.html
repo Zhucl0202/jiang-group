@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071f35">
+<meta name="description" content="江汉大学蒋加兴课题组，研究共轭多孔聚合物的分子设计、光催化制氢与过氧化氢、有机电极储能。Jia-Xing Jiang Research Group, Jianghan University.">
+<title data-en="NG-HOF | Jiang Research Group · Jianghan University">NG-HOF | 蒋加兴课题组 · 江汉大学</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/papers.js"></script>
+<script defer src="assets/frameworks.js"></script>
+<script defer src="assets/viewer.js"></script>
+</head>
+<body class="ng-hof">
+<header>
+<div class="wrap top">
+<a class="logo" href="index.html"><svg viewBox="0 0 48 42" aria-hidden="true" fill="none" stroke="#097d79" stroke-width="3.1"><path d="m24 21-6-11H7L1.8 21 8 32h10Zm0 0 6-11h10l6 11-6 11H30Z"/><path stroke="#10304b" d="M13 3 35 39M13 39 35 3"/></svg>Jiang Group</a>
+<nav id="nav" aria-label="主导航 / Navigation">
+<a href="index.html" data-en="Home">首页</a>
+<a href="research.html" data-en="Research">研究方向</a>
+<a href="faculty.html" data-en="Faculty">团队教师</a>
+<a href="news.html" data-en="News">学术动态</a>
+<a href="publications.html" data-en="Publications">论文成果</a>
+<a href="ng-hof.html" aria-current="page" data-en="NG-HOF">NG-HOF</a>
+<a href="join.html" data-en="Join us">加入我们</a>
+</nav>
+<div class="controls">
+<button id="lang" aria-label="中文 / English">EN</button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="菜单 / Menu">☰</button>
+</div>
+</div>
+</header>
+<main>
+<div class="study">
+<div class="subnav wrap"><a href="news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span data-en="News">学术动态</span></a></div>
+<div class="detail wrap">
+<div class="description">
+<div class="journal">Nature Communications <span>2026</span></div>
+<h1 data-en="Inside the pores of NG-HOF">走进 NG-HOF 的孔道</h1>
+<p data-en="Xunliang Hu and colleagues used low-dose scanning transmission electron microscopy to see where iodine molecules adsorb in a hydrogen-bonded organic framework.">胡勋亮等利用低剂量扫描透射电子显微镜，观察碘分子在类纳米石墨烯氢键有机框架中的吸附位置。</p>
+<p id="step-note"></p>
+<div class="nc-bar"><a class="out" href="https://www.nature.com/articles/s41467-026-81315-9" target="_blank" rel="noopener" data-en="Read the paper">阅读原文</a><button id="copyTitle" data-en="Copy paper title">复制论文题名</button></div><span id="copyOK" role="status"></span><p id="fallbackTitle" hidden></p>
+<div class="source"><span data-en="Hydrogen bonds, stacking and iodine positions are schematic.">三维示意图展示氢键、层间堆叠与碘吸附，不代表实测原子坐标。</span></div>
+</div>
+<div class="holder">
+<figure id="viewer">
+<div class="stage">
+<canvas id="hof" tabindex="0" aria-label="NG-HOF · 拖动或使用方向键旋转"></canvas>
+<output id="readout" hidden></output>
+<div class="tools">
+<button type="button" id="expand" title="全屏" data-tooltip="Full screen" aria-label="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button type="button" id="plus" title="放大" data-tooltip="Zoom in" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" id="minus" title="缩小" data-tooltip="Zoom out" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="reset" title="复位" data-tooltip="Reset" aria-label="复位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
+</div>
+</div>
+<figcaption>
+<div class="switch" aria-label="NG-HOF">
+<button data-phase="0" data-en="Layer">氢键成网</button>
+<button data-phase="1" data-en="Stacking">层间堆叠</button>
+<button data-phase="2" data-en="Iodine uptake">吸附碘分子</button>
+</div>
+<div class="guide"><span class="mouse" data-en="Drag to rotate">拖动旋转</span><span class="touch" data-en="Swipe sideways to rotate · Swipe up to scroll">横拖旋转 · 上下滑动翻页</span><span class="wide" data-en="Drag to rotate · Pinch to zoom">自由拖动旋转 · 双指缩放</span></div>
+</figcaption>
+</figure>
+</div>
+</div></div>
+<section class="section wrap" data-related="f">
+<div class="line"><h2 data-en="Related publications">相关论文</h2><a class="jump" href="publications.html?topic=f" data-en="All papers on this topic">本方向全部论文</a></div>
+<div id="papers"></div>
+</section>
+</main>
+<footer><div class="line wrap">
+<span data-en="Jiang Research Group · Unofficial preview">蒋加兴课题组 · 非官方预览版</span>
+<div class="links"><a href="https://www.jhun.edu.cn/" data-en="Jianghan University">江汉大学</a><a href="https://hhxy.jhun.edu.cn/" data-en="School">学院官网</a><a href="index.html" data-en="Home">首页</a></div>
+</div></footer>
+<dialog id="fullscreen" aria-label="三维结构 / 3D view"></dialog>
+</body>
+</html>
