@@ -75,8 +75,8 @@ footer .links {color:#bed2e5}
 .caption {align-self:start}
 .caption h2 {font-size:clamp(21px,1.72vw,29px); font-weight:650}
 .caption p {margin-top:7px; color:var(--muted); font-size:clamp(14px,1.04vw,17px)}
-.open {width:38px; height:38px; border:1px solid #addbf35c; color:var(--accent); border-radius:50%; display:grid; place-items:center; margin-left:10px; transition:.25s}
-.open svg,.latest svg {width:21px}
+.area .open {width:38px; height:38px; border:1px solid #addbf35c; color:var(--accent); border-radius:50%; display:grid; place-items:center; margin-left:10px; transition:.25s}
+.area .open svg,.latest svg {width:21px}
 .area:hover .open,.area:focus-visible .open {color:var(--deep); background:var(--accent); border-color:transparent}
 .bulletin {gap:24px; padding-block:clamp(30px,5.6svh,80px); color:#c5d9eb}
 .bulletin a:hover {color:var(--mint)}
@@ -251,7 +251,7 @@ html:has(dialog[open]) {overflow:hidden}
   #lang {padding-left:14px}
   .logo {font-size:22px; gap:8px}
   .area {padding-inline:18px; padding-bottom:20px}
-  .open {width:31px; height:31px; margin-left:6px}
+  .area .open {width:31px; height:31px; margin-left:6px}
   .caption h2 {font-size:20px}
   .subnav>div {gap:16px}
   :lang(en) .subnav {font-size:13px}
@@ -262,11 +262,12 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:935px){
   .top {height:62px; width:90%}
   .logo svg {width:35px; height:34px}
-  nav {display:none; position:absolute; top:100%; left:0; width:100%; padding:6px 5% 16px; max-height:calc(100dvh - 62px); overflow-y:auto; background:#061a30; box-shadow:0 12px 20px #061f361a}
+  nav {display:none; position:absolute; top:100%; left:0; width:100%; padding:6px 5% 16px; max-height:calc(100vh - 62px); max-height:calc(100dvh - 62px); overflow-y:auto; overscroll-behavior:contain; background:#061a30; box-shadow:0 12px 20px #061f361a}
+  header:has(nav.open)::before {content:""; position:fixed; inset:62px 0 0; background:#02122780; touch-action:none}
   nav.open {display:grid; gap:0}
   nav a {line-height:47px; border:0; border-top:1px solid #90c4df26; font-size:16px}
   #lang {border:none; padding:9px 3px}
-  #menu {display:block; font-size:25px; line-height:1; padding:8px 0 8px 4px}
+  #menu {display:block; font-size:25px; line-height:1; width:44px; height:44px; margin-right:-9px; touch-action:manipulation}
   .controls {gap:18px}
   .stage {padding-left:12px}
   #readout {transform:translateX(calc(12px - 50%))}
@@ -302,7 +303,7 @@ html:has(dialog[open]) {overflow:hidden}
   :lang(en) .caption h2 {font-size:clamp(16px,4.35vw,20px)}
   :lang(en) .caption {padding-block:11px}
   :lang(en) .caption p {font-size:12px}
-  .open {width:25px; height:28px; margin:0; border:none}
+  .area .open {width:25px; height:28px; margin:0; border:none}
   .bulletin {align-items:start; padding-block:26px; gap:15px}
   .headline {font-size:14px; padding-right:14px; margin-top:3px}
   .latest {display:block; font-size:14px}
@@ -360,7 +361,7 @@ html:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:380px) {
   .area {grid-template-columns:33% 1fr auto; gap:6px; padding-right:7px}
-  .open {width:20px}
+  .area .open {width:20px}
   .switch {gap:5px}
   .switch button {font-size:12px; padding-inline:8px}
   .guide {font-size:12px; gap:8px}
