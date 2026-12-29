@@ -404,3 +404,19 @@ html:has(dialog[open]) {overflow:hidden}
   .filters input {grid-column:1/-1}
   .filters select {width:100%}
 }
+
+/* Interactive paper gallery */
+.exhibits {margin-top:clamp(32px,4vw,60px)}
+.exhibit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:22px}
+.exhibit {display:flex;flex-direction:column;overflow:hidden;border-radius:10px;background:var(--deep);color:var(--white)}
+.exhibit img {display:block;width:100%;height:auto;background:radial-gradient(ellipse at center,#154868,#06162c)}
+.exhibit+.exhibit img {background:radial-gradient(ellipse at center,#263e78,#071830)}
+.exhibit>div {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(19px,2.2vw,32px);flex:1}
+.exhibit span {font-size:14px;color:#b3cdf0}
+.exhibit h3 {margin:12px 0 10px;font-size:clamp(19px,1.6vw,25px);line-height:1.5}
+.exhibit p {color:#c5d9eb;font-size:15px;margin-bottom:20px}
+.exhibit .jump {color:var(--mint);margin-top:auto}
+.exhibit:hover {color:var(--mint)}
+.exhibit:hover strong {text-decoration:underline;text-underline-offset:5px}
+.news-tabs [data-filter="3d"][aria-pressed=false]:not(:hover) {color:var(--a);background:#e8f7f5}
+@media(max-width:760px){.exhibit-grid {grid-template-columns:1fr;gap:18px}}

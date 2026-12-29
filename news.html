@@ -8,7 +8,7 @@
 <meta name="description" content="江汉大学蒋加兴课题组，研究共轭多孔聚合物的分子设计、光催化制氢与过氧化氢、有机电极储能。Jia-Xing Jiang Research Group, Jianghan University.">
 <title data-en="News | Jiang Research Group · Jianghan University">学术动态 | 蒋加兴课题组 · 江汉大学</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=17">
+<link rel="stylesheet" href="assets/site.css?v=18">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
 </head>
@@ -20,7 +20,7 @@
 <a href="index.html" data-en="Home">首页</a>
 <a href="research.html" data-en="Research">研究方向</a>
 <a href="faculty.html" data-en="Group Members">课题组成员</a>
-<a href="news.html" aria-current="page" data-en="News">学术动态</a>
+<a href="news.html?v=18" aria-current="page" data-en="News">学术动态</a>
 <a href="publications.html" data-en="Publications">论文成果</a>
 <a href="activities.html" data-en="Group Life">组内活动</a>
 <a href="join.html" data-en="Join us">加入我们</a>
@@ -39,15 +39,37 @@
 <button data-filter="all" aria-pressed="true" data-en="All news">全部动态</button>
 <button data-filter="research" aria-pressed="false" data-en="Research">科研进展</button>
 <button data-filter="exchange" aria-pressed="false" data-en="Events">学术交流</button>
-<a href="ng-hof.html" data-en="NG-HOF feature">NG-HOF 专题</a>
+<button data-filter="3d" aria-pressed="false" data-en="3D exhibits">三维展示</button>
 </div>
 <div class="news">
-<a data-kind="research" href="ng-hof.html"><time>2026-12-23</time><span data-en="Nature Communications · Imaging iodine adsorption in the channels of NG-HOF">胡勋亮等在 Nature Communications 报道 NG-HOF 孔道内碘分子的吸附成像</span></a>
+<a data-kind="research" href="ng-hof.html?v=18"><time>2026-12-23</time><span data-en="Nature Communications · Imaging iodine adsorption in the channels of NG-HOF">胡勋亮等在 Nature Communications 报道 NG-HOF 孔道内碘分子的吸附成像</span></a>
 <a data-kind="exchange" href="https://international.jhun.edu.cn/97/32/c2332a235314/pagem.htm"><time>2026-11-17</time><span data-en="Prof. Jiang presents the school’s research to visitors from the Institute of Materials Science of Barcelona">巴塞罗那材料研究所来访，蒋加兴教授介绍学院科研平台及研究成果</span></a>
 <a data-kind="exchange" href="https://news.jhun.edu.cn/7a/59/c8086a227929/page.htm"><time>2026-04-30</time><span data-en="Prof. Jiang speaks at the 2026 symposium on functional organic molecules at Jianghan University">蒋加兴教授在江汉大学功能有机分子创制与应用研讨会上作报告</span></a>
 <a data-kind="research" href="https://news.jhun.edu.cn/56/2a/c8086a218666/page.htm"><time>2025-09-16</time><span data-en="Jianghan University highlights the group’s work on polymer photocatalysts and energy storage">江汉大学报道课题组在有机多孔聚合物光催化与储能领域的系列成果</span></a>
 <a data-kind="exchange" href="https://news.jhun.edu.cn/53/5d/c8086a217949/page.htm"><time>2025-09-04</time><span data-en="Prof. Jiang co-chairs the fifth international symposium on porous organic polymers">蒋加兴教授担任第五届国际多孔有机聚合物学术研讨会共同主席</span></a>
-</div></div>
+</div>
+<section class="exhibits" aria-labelledby="showcase-title">
+<h2 id="showcase-title" data-en="3D exhibits">三维展示</h2>
+<div class="exhibit-grid">
+<a class="exhibit" href="han.html">
+<img src="assets/han-preview.webp" width="1080" height="490" alt="">
+<div>
+<span>Han et al. · <i>ACS Catalysis</i> 2023 · Scheme 1</span>
+<h3 data-en="D–π–A networks for photocatalytic hydrogen evolution">光催化制氢中的 D–π–A 聚合物网络</h3>
+<p data-en="Compare the donor units of Dc-TP-BTDO and Py-TP-BTDO, then expand a single pore into a network.">对比 Dc-TP-BTDO 和 Py-TP-BTDO 的给体单元，从单孔展开观察聚合物网络。</p>
+<strong class="jump" data-en="Explore the polymer networks">查看三维网络</strong>
+</div></a>
+<a class="exhibit" href="ng-hof.html?v=18">
+<img src="assets/hof-preview.webp" width="1080" height="490" alt="">
+<div>
+<span>Hu et al. · <i>Nature Communications</i> 2026</span>
+<h3 data-en="Iodine adsorption inside NG-HOF channels">NG-HOF 孔道中的碘分子吸附</h3>
+<p data-en="Follow the layers as they stack into channels and explore the positions of adsorbed iodine molecules.">从单层氢键网络到多层堆叠，观察三角形孔道的形成和碘分子的吸附位置。</p>
+<strong class="jump" data-en="Explore the channels">查看三维孔道</strong>
+</div></a>
+</div>
+</section>
+</div>
 </main>
 <footer><div class="line wrap">
 <span data-en="Jiang Research Group · Unofficial preview">蒋加兴课题组 · 非官方预览版</span>
@@ -55,12 +77,26 @@
 </div></footer>
 
 <script>
-for(const button of document.querySelectorAll('[data-filter]')){
-  button.onclick=()=>{
-    for(const option of document.querySelectorAll('[data-filter]'))option.setAttribute('aria-pressed',String(option===button));
-    for(const story of document.querySelectorAll('[data-kind]'))story.hidden=button.dataset.filter!=='all'&&story.dataset.kind!==button.dataset.filter;
+const tabs=document.querySelectorAll('[data-filter]');
+function displayNews(){
+  const view=new URLSearchParams(location.search).get('view');
+  const active=Array.from(tabs).some(b=>b.dataset.filter===view)?view:'all';
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.filter===active));
+  for(const story of document.querySelectorAll('[data-kind]'))story.hidden=active!=='all'&&story.dataset.kind!==active;
+  document.querySelector('.section .news').hidden=active==='3d';
+  document.querySelector('.exhibits').hidden=active!=='3d'&&active!=='all';
+}
+for(const tab of tabs){
+  tab.onclick=()=>{
+    const url=new URL(location.href);
+    if(tab.dataset.filter==='all')url.searchParams.delete('view');
+    else url.searchParams.set('view',tab.dataset.filter);
+    if(url.href!==location.href)history.replaceState(null,'',url);
+    displayNews();
   };
 }
+window.addEventListener('pageshow',displayNews);
+displayNews();
 </script>
 </body>
 </html>

@@ -60,8 +60,8 @@ const entries=[
 [2022, "f", "Chemical Communications", "Integrating single Co sites into crystalline covalent triazine frameworks for photoreduction of CO₂", "Xunliang Hu, Lirong Zheng, Shengyao Wang, Xiaoyan Wang, Bien Tan", "10.1039/d2cc02481k"]
 ];
 const exhibits = {
-  '10.1021/acscatal.2c04993': ['hydrogen','Dc-TP-BTDO / Py-TP-BTDO'],
-  '10.1016/j.jcis.2024.01.028': ['triazine','1,3,5-三嗪','1,3,5-Triazine'],
+  '10.1021/acscatal.2c04993': ['han','Dc-TP-BTDO / Py-TP-BTDO'],
+  '10.1016/j.jcis.2024.01.028': ['hydrogen','1,3,5-三嗪','1,3,5-Triazine'],
   '10.1038/s41467-026-81315-9': ['ng-hof','NG-HOF'],
   '10.1002/adfm.202519832': ['peroxide','螺二芴','Spirobifluorene'],
   '10.1039/D5CC05811B': ['storage','吩噻嗪','Phenothiazine']
@@ -76,7 +76,8 @@ function renderPapers(){
  let list;
  if (related) {
    list=entries.filter(row=>row[1]===related);
-   const rank=row=>exhibits[row[5]]?.[0]===document.body.className ? 0 : 1;
+   const page=document.body.className==='triazine'?'hydrogen':document.body.className;
+   const rank=row=>exhibits[row[5]]?.[0]===page?0:exhibits[row[5]]?1:2;
    list.sort((a,b)=>rank(a)-rank(b));
    list=list.slice(0,4);
  } else {
@@ -106,10 +107,10 @@ function renderPapers(){
   for(const a of article.querySelectorAll('a'))a.href=doi==='10.1038/s41467-026-81315-9'?'https://www.nature.com/articles/s41467-026-81315-9':'https://doi.org/'+doi;
   if(doi==='10.1038/s41467-026-81315-9') el('.doi').textContent=en?'Paper':'原文';
   const model=exhibits[doi];
-  if(model && model[0]!==document.body.className){
+  if(model && model[0]!==document.body.className && !(model[0]==='hydrogen' && document.body.className==='triazine')){
     const a=document.createElement('a');
     a.className='model-link';
-    a.href=model[0]+'.html?v=16';
+    a.href=model[0]+'.html?v=18';
     a.textContent=(en?'3D model · ':'三维结构 · ')+(en && model[2] || model[1]);
     el('div').append(a);
   }
