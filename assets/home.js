@@ -181,3 +181,49 @@ function homeMotion(){
   sync();
 }
 homeMotion();
+
+// A short wheel notch may otherwise snap back to the same chapter.
+{
+  const desktop=matchMedia('(min-width:936px)');
+  const chapters=[...document.querySelectorAll('main > *')];
+  const bar=document.querySelector('header');
+  let last=0,lockedUntil=0,travel=0;
+  function pageWheel(event){
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||
+       !event.deltaY||Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+    const now=performance.now(),dir=Math.sign(event.deltaY);
+    const idle=now-last;
+    last=now;
+    if(now<lockedUntil||(lockedUntil&&idle<160&&Math.abs(event.deltaY)<45)){
+      event.preventDefault();
+      return;
+    }
+    lockedUntil=0;
+    const top=bar.getBoundingClientRect().bottom;
+    const index=chapters.findLastIndex(section=>section.getBoundingClientRect().top<=top+2);
+    if(index<0)return;
+    const rect=chapters[index].getBoundingClientRect();
+    // Allow native reading inside a chapter taller than its viewport.
+    if(dir>0?rect.bottom>innerHeight+2:rect.top<top-2){
+      travel=0;
+      return;
+    }
+    const next=chapters[index+dir];
+    if(!next)return;
+    event.preventDefault();
+    if(idle>160||Math.sign(travel)!==dir)travel=0;
+    travel+=event.deltaY*(event.deltaMode===0?1:40);
+    if(Math.abs(travel)<24)return;
+    travel=0;
+    lockedUntil=now+(reduced.matches?180:560);
+    next.scrollIntoView({block:dir<0&&next.offsetHeight>innerHeight-top+2?'end':'start',
+                         behavior:reduced.matches?'instant':'smooth'});
+  }
+  function enableChapters(){
+    lockedUntil=last=travel=0;
+    if(desktop.matches)window.addEventListener('wheel',pageWheel,{passive:false});
+    else window.removeEventListener('wheel',pageWheel);
+  }
+  desktop.addEventListener('change',enableChapters);
+  enableChapters();
+}
