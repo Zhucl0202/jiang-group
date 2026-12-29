@@ -61,7 +61,7 @@ function renderPapers(){
   if(model && model[0]!==document.body.className){
     const a=document.createElement('a');
     a.className='model-link';
-    a.href=model[0]+'.html';
+    a.href=model[0]+'.html?v=16';
     a.textContent=(en?'3D model · ':'三维结构 · ')+(en && model[2] || model[1]);
     el('div').append(a);
   }
