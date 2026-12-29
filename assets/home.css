@@ -136,6 +136,7 @@
     transition:opacity .26s ease,transform .45s ease;
   }
   .index .cue:focus-within {transition:none}
+  .index :is(.pi-layout .links,.explore).cue {--from-y:0px}
   .front .area {--from-y:42px;--from-scale:.96}
   .front .mast h1 {--from-y:26px}
   .album {--from-x:4%;--from-y:20px;--from-scale:.95}
@@ -154,7 +155,7 @@
     @keyframes reading {from {transform:scaleX(0)} to {transform:scaleX(1)}}
     .campus>img {animation:approach linear both;animation-timeline:view();animation-range:entry 0% cover 65%}
     @keyframes approach {from {transform:scale(1.13) translateY(-3%)} to {transform:scale(1)}}
-    .front .mast,.front .areas,.visit-layout,.pore-layout,.highlights .wrap {
+    .front .mast,.front .areas,.pi-layout,.visit-layout,.pore-layout,.highlights .wrap {
       animation:depart linear both;animation-timeline:view(block 65px 0);
       animation-range:exit 67% exit 100%;
     }
@@ -197,11 +198,22 @@
   .finding {padding-bottom:20px}
 }
 
-/* Introduction and group leader share the second screen. */
+/* Group leader, then the group introduction */
+.index .pi-hero {display:grid;align-items:center;grid-template-columns:minmax(0,1fr)}
+.index .pi-layout h2 {margin:14px 0 6px;font-size:clamp(40px,4vw,64px)}
+.pi-address {margin:0 0 24px;color:#bdd6e8;font-size:15px}
+@media(min-width:936px) and (max-height:740px) {
+  .index .pi-layout {padding-block:24px;grid-template-columns:min(24vw,46vh) minmax(0,1fr)}
+  .index .pi-focus,.pi-address {margin-block:15px}
+}
+@media(max-width:760px) {
+  .index .pi-layout h2 {font-size:clamp(23px,6vw,34px);margin:0}
+  .pi-address {grid-column:1/-1;margin:0;font-size:14px}
+  .index .pi-layout .links {gap:12px 18px}
+}
 .about-home .visit-layout {grid-template-columns:45% minmax(0,1fr);gap:5%}
 .about-home .visit-copy p {font-size:clamp(16px,1.08vw,18px);line-height:1.83;margin-top:1em}
 .about-home .visit-copy .links {gap:12px 22px;margin-top:22px}
-.about-home .leader-strip {margin-top:clamp(24px,4.2vh,58px)}
 @media (min-width:936px) {
   .about-home #photos img {max-height:49vh}
   .about-home #photos figcaption {padding-top:12px}
@@ -209,12 +221,9 @@
 @media(min-width:936px) and (max-height:820px){
   .about-home .visit-copy p {font-size:15px;line-height:1.7;margin-top:12px}
   .about-home .visit-copy .links {margin-top:16px}
-  .about-home .leader-strip {margin-top:20px;padding-top:18px}
-  .about-home .leader-strip img {width:62px;height:62px}
   .about-home #photos img {max-height:46vh}
 }
 @media(max-width:760px){
   .about-home .visit-copy p {font-size:15px}
   .about-home .visit-layout {gap:25px}
-  .about-home .leader-strip {margin-top:28px}
 }

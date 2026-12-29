@@ -168,4 +168,4 @@ const artObserver=new ResizeObserver(changes=>{
     else crystal(target);
   }
 });
-for(const item of [document.querySelector('.crystal'),...scenes])artObserver.observe(item);
+for(const item of document.querySelectorAll('.crystal,.scene'))artObserver.observe(item);

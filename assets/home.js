@@ -1,7 +1,7 @@
 'use strict';
 
 $('discover').onclick=()=>{
-  document.querySelector('.about-home').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+  document.querySelector('.pi-hero').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
 };
 
 // Scrolling the photo strip is native. Only the two arrows and keyboard
@@ -139,7 +139,8 @@ function homeMotion(){
     ['.mast .wrap > *',0,85],
     ['.areas .area',140,95],
     ['.bulletin,.explore',310,60],
-    ['.visit-copy > *',0,75],['.album',95,0],['.leader-strip',130,0],
+    ['.pi-layout img',0,0],['.pi-layout > div > *',55,60],
+    ['.visit-copy > *',0,75],['.album',95,0],
     ['.pore-copy > *',0,75],['.pore-demo',105,0],
     ['.highlights .line,.highlights details',0,80],
     ['.campus .wrap > *',0,90]
