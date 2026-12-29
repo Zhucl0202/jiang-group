@@ -196,3 +196,25 @@
   .highlights .line {margin-bottom:22px}
   .finding {padding-bottom:20px}
 }
+
+/* Introduction and group leader share the second screen. */
+.about-home .visit-layout {grid-template-columns:45% minmax(0,1fr);gap:5%}
+.about-home .visit-copy p {font-size:clamp(16px,1.08vw,18px);line-height:1.83;margin-top:1em}
+.about-home .visit-copy .links {gap:12px 22px;margin-top:22px}
+.about-home .leader-strip {margin-top:clamp(24px,4.2vh,58px)}
+@media (min-width:936px) {
+  .about-home #photos img {max-height:49vh}
+  .about-home #photos figcaption {padding-top:12px}
+}
+@media(min-width:936px) and (max-height:820px){
+  .about-home .visit-copy p {font-size:15px;line-height:1.7;margin-top:12px}
+  .about-home .visit-copy .links {margin-top:16px}
+  .about-home .leader-strip {margin-top:20px;padding-top:18px}
+  .about-home .leader-strip img {width:62px;height:62px}
+  .about-home #photos img {max-height:46vh}
+}
+@media(max-width:760px){
+  .about-home .visit-copy p {font-size:15px}
+  .about-home .visit-layout {gap:25px}
+  .about-home .leader-strip {margin-top:28px}
+}
