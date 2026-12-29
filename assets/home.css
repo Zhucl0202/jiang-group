@@ -122,3 +122,45 @@
 #diameter {width:100%;display:block;background:none;border:0;padding:0;margin:6px 0;accent-color:var(--mint);touch-action:pan-y;cursor:ew-resize;height:38px}
 #pore-note {font-size:13px;color:#b8cfe5;line-height:1.7}
 #pore-note a {color:var(--mint)}
+
+/* Home choreography. The page remains readable without scripts or motion. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .front .mast .wrap,.front .areas,.front .bulletin {animation:none}
+  .index .cue {
+    transition:opacity .55s ease var(--wait,0ms),transform .8s cubic-bezier(.2,.78,.18,1) var(--wait,0ms),
+               border-color .25s,box-shadow .25s;
+  }
+  .index .cue.waiting:not(:focus-within) {
+    opacity:0;
+    transform:translate3d(var(--from-x,0),var(--from-y,34px),0) scale(var(--from-scale,1));
+    transition:opacity .26s ease,transform .45s ease;
+  }
+  .index .cue:focus-within {transition:none}
+  .front .area {--from-y:42px;--from-scale:.96}
+  .front .mast h1 {--from-y:26px}
+  .album {--from-x:4%;--from-y:20px;--from-scale:.95}
+  .pore-demo {--from-scale:.91;--from-y:18px}
+  .highlights details {--from-x:-2%;--from-y:14px}
+  .highlights details[open] .finding {animation:unfold .42s ease-out}
+  @keyframes unfold {from {opacity:0;transform:translateY(-9px)}}
+  .campus {overflow:hidden}
+  .index header::after {
+    content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;
+    pointer-events:none;background:linear-gradient(90deg,#3abfe1,var(--mint));
+    transform-origin:left;transform:scaleX(var(--read,0));
+  }
+  @supports (animation-timeline:view()) {
+    .index header::after {animation:reading linear both;animation-timeline:scroll(root)}
+    @keyframes reading {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+    .campus>img {animation:approach linear both;animation-timeline:view();animation-range:entry 0% cover 65%}
+    @keyframes approach {from {transform:scale(1.13) translateY(-3%)} to {transform:scale(1)}}
+    .front .mast,.front .areas,.visit-layout,.pore-layout,.highlights .wrap {
+      animation:depart linear both;animation-timeline:view(block 65px 0);
+      animation-range:exit 67% exit 100%;
+    }
+    @keyframes depart {from {opacity:1} to {opacity:0}}
+  }
+}
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  .index .cue {--from-x:0;--from-y:20px;transition-duration:.4s,.55s,.25s,.25s}
+}

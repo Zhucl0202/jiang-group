@@ -131,3 +131,53 @@ for(const canvas of document.querySelectorAll('.area .scene')){
   tile.addEventListener('pointerleave',stop);
   reduced.addEventListener('change',stop);
 }
+
+// Leave wheel, touch and keyboard scrolling to the browser.
+function homeMotion(){
+  if(!('IntersectionObserver' in window))return;
+  const groups=[
+    ['.mast .wrap > *',0,85],
+    ['.areas .area',140,95],
+    ['.bulletin,.explore',310,60],
+    ['.visit-copy > *',0,75],['.album',95,0],
+    ['.pore-copy > *',0,75],['.pore-demo',105,0],
+    ['.highlights .line,.highlights details',0,80],
+    ['.campus .wrap > *',0,90]
+  ];
+  const cues=new Map();
+  for(const [selector,base,step] of groups){
+    document.querySelectorAll(selector).forEach((el,i)=>cues.set(el,base+i*step));
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting,boundingClientRect} of entries){
+      if(isIntersecting){
+        const delay=innerWidth<=760?Math.min(130,cues.get(target)):cues.get(target);
+        target.style.setProperty('--wait',delay+'ms');
+      }
+      target.classList.toggle('waiting',!isIntersecting);
+    }
+  },{rootMargin:'-64px 0px -32px 0px'});
+  const nativeTimeline=CSS.supports('animation-timeline:scroll(root)');
+  function progress(){
+    const root=document.documentElement;
+    root.style.setProperty('--read',clamp(scrollY/Math.max(1,root.scrollHeight-innerHeight),0,1));
+  }
+  function sync(){
+    observer.disconnect();
+    for(const el of cues.keys()){
+      el.classList.toggle('cue',!reduced.matches);
+      el.classList.toggle('waiting',!reduced.matches);
+      if(!reduced.matches)observer.observe(el);
+    }
+    if(!nativeTimeline){
+      window.removeEventListener('scroll',progress);
+      if(!reduced.matches){
+        progress();
+        window.addEventListener('scroll',progress,{passive:true});
+      }
+    }
+  }
+  reduced.addEventListener('change',sync);
+  sync();
+}
+homeMotion();
