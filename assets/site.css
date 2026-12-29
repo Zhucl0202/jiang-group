@@ -389,3 +389,18 @@ html:has(dialog[open]) {overflow:hidden}
  .news-tabs {display:grid;grid-template-columns:1fr 1fr}
  .news-tabs :is(button,a) {padding:10px 2px;text-align:center;font-size:14px}
 }
+
+.group-life {text-align:center;padding-block:clamp(64px,12vh,140px)}
+.group-life svg {color:var(--a)}
+.group-life h2 {font-size:clamp(19px,2vw,25px);margin:18px auto 26px}
+.scope {margin-top:12px;color:var(--text);font-size:15px}
+@media(min-width:936px) and (max-width:1250px) {
+  .top {width:94%;gap:14px}
+  nav {gap:14px;font-size:14px}
+  #lang {padding-left:12px}
+}
+@media(max-width:935px){
+  .filters {display:grid;grid-template-columns:1fr 1fr}
+  .filters input {grid-column:1/-1}
+  .filters select {width:100%}
+}

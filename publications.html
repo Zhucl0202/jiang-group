@@ -8,10 +8,10 @@
 <meta name="description" content="江汉大学蒋加兴课题组，研究共轭多孔聚合物的分子设计、光催化制氢与过氧化氢、有机电极储能。Jia-Xing Jiang Research Group, Jianghan University.">
 <title data-en="Publications | Jiang Research Group · Jianghan University">论文成果 | 蒋加兴课题组 · 江汉大学</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=17">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
-<script defer src="assets/papers.js?v=16"></script>
+<script defer src="assets/papers.js?v=17"></script>
 </head>
 <body class="publications">
 <header>
@@ -23,6 +23,7 @@
 <a href="faculty.html" data-en="Group Members">课题组成员</a>
 <a href="news.html" data-en="News">学术动态</a>
 <a href="publications.html" aria-current="page" data-en="Publications">论文成果</a>
+<a href="activities.html" data-en="Group Life">组内活动</a>
 <a href="join.html" data-en="Join us">加入我们</a>
 </nav>
 <div class="controls">
@@ -35,12 +36,19 @@
 <div class="banner"><canvas class="crystal" aria-hidden="true"></canvas><div class="wrap">
 <h1 data-en="Publications">论文成果</h1></div></div>
 <section class="wrap section" id="publications">
-<div class="line"><h2><span data-en="Selected publications">论文选读</span><small>Selected publications</small></h2>
+<div class="line"><h2 data-en="Publication index · 2022–2026">论文目录 · 2022–2026</h2>
 <span id="count" role="status"></span></div>
+<p class="scope" data-en="Selected publications by Jia-Xing Jiang, Xunliang Hu and Wenyan Ma, including work at previous institutions. Joint papers appear once.">收录蒋加兴、胡勋亮、马雯燕署名的部分论文，含此前在其他单位发表的成果。合著论文仅列一次。</p>
 <div class="filters">
 <input type="search" id="query" placeholder="搜索论文题目、作者、期刊或 DOI" aria-label="搜索论文 / Search publications">
+<select id="author" aria-label="教师 / Author">
+<option value="" data-en="All authors">全部教师</option>
+<option value="Jia-Xing Jiang" data-en="Jia-Xing Jiang">蒋加兴</option>
+<option value="Xunliang Hu" data-en="Xunliang Hu">胡勋亮</option>
+<option value="Wenyan Ma" data-en="Wenyan Ma">马雯燕</option>
+</select>
 <select id="year" aria-label="卷期年份 / Issue year"><option value="" data-en="All years">全部年份</option></select>
-<select id="topic" aria-label="研究方向 / Topic"><option value="" data-en="All topics">全部方向</option><option value="h" data-en="Hydrogen">光催化制氢</option><option value="p" data-en="Hydrogen peroxide">过氧化氢</option><option value="b" data-en="Energy storage">有机储能</option><option value="f" data-en="Porous frameworks">多孔框架</option></select>
+<select id="topic" aria-label="研究方向 / Topic"><option value="" data-en="All topics">全部方向</option><option value="h" data-en="Hydrogen">光催化制氢</option><option value="p" data-en="Hydrogen peroxide">过氧化氢</option><option value="b" data-en="Energy storage">电化学储能</option><option value="f" data-en="Porous frameworks">多孔框架</option><option value="o" data-en="Other research">其他研究</option></select>
 <button id="clear" data-en="Clear">重置</button>
 </div>
 <div id="papers"></div>
